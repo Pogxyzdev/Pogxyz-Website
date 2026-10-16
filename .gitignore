@@ -1,0 +1,22 @@
+node_modules/
+.next/
+.next-dev/
+out/
+build/
+.env*
+!.env.example
+.DS_Store
+*.log
+*.tsbuildinfo
+*.zip
+next-env.d.ts
+
+.vercel
+
+.bot-work/
+.dependency-check/
+.executive-work/
+.workflow-tests/
+
+# One-off migration and delivery helpers are local-only; they are not needed to build or run the website.
+/scripts/

@@ -1,0 +1,10 @@
+.bot-work
+.dependency-check
+.workflow-tests
+.next-dev
+scripts
+*.cjs
+*.zip
+
+.executive-work
+Executive Administration

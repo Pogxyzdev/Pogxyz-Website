@@ -1,0 +1,465 @@
+/* A quiet, task-focused frame around the guild configuration screens. */
+.pog-dashboard {
+  --guild-line: #ffffff17;
+  --guild-surface: #1a1a20;
+  --guild-surface-raised: #22212a;
+  --guild-text: #f2eff6;
+  --guild-muted: #aaa5b3;
+  --guild-accent: #bd96f0;
+}
+
+.pog-dashboard .guild-sidebar {
+  width: 264px;
+  padding: 20px 15px 15px;
+  overflow: hidden;
+  border-right: 1px solid var(--guild-line);
+  background: #151519;
+}
+.pog-dashboard .guild-sidebar-brand {
+  min-height: 52px;
+  padding: 2px 8px 10px;
+  color: var(--guild-text);
+  text-decoration: none;
+}
+.pog-dashboard .guild-sidebar-brand-avatar {
+  flex: none;
+  border-radius: 12px;
+  border: 1px solid #ffffff24;
+}
+.pog-dashboard .guild-sidebar-brand-copy { display: grid; gap: 2px; min-width: 0; }
+.pog-dashboard .guild-sidebar-brand-copy strong {
+  font-family: var(--font-display), sans-serif;
+  font-size: 18px;
+  font-weight: 750;
+  line-height: 1.1;
+  letter-spacing: -.045em;
+}
+.pog-dashboard .guild-sidebar-brand-copy small {
+  color: #8e869a;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+.pog-dashboard .guild-sidebar-server {
+  margin-top: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--guild-line);
+}
+.pog-dashboard .guild-sidebar-label {
+  margin: 0 7px 9px;
+  color: #9b94a4;
+  font-size: 11px;
+  font-weight: 650;
+}
+.pog-dashboard .guild-switcher-trigger {
+  min-height: 65px;
+  padding: 9px 10px;
+  border: 1px solid #ffffff1c;
+  border-radius: 11px;
+  background: #222127;
+  color: var(--guild-text);
+  width: 100%;
+}
+.pog-dashboard .guild-switcher-trigger:hover,
+.pog-dashboard .guild-switcher-trigger[aria-expanded="true"] {
+  border-color: #b88ced77;
+  background: #292530;
+}
+.pog-dashboard .guild-switcher-avatar { border-radius: 9px; flex: none; }
+.pog-dashboard .guild-switcher-name { font-size: 13px; line-height: 1.3; }
+.pog-dashboard .guild-switcher-caption { color: #a9a0b0; font-size: 11px; margin-top: 2px; }
+.pog-dashboard .guild-switcher-list {
+  border: 1px solid #ffffff21;
+  border-radius: 11px;
+  background: #23212a;
+  box-shadow: 0 18px 35px #0008;
+  scrollbar-color: #766387 #23212a;
+  overscroll-behavior: contain;
+}
+.pog-dashboard .guild-switcher-link { min-height: 42px; }
+.pog-dashboard .guild-switcher-link:hover { background: #ffffff0d; }
+
+.pog-dashboard .desktop-module-nav {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 0 -5px 0 0;
+  padding: 9px 5px 16px 0;
+  scrollbar-color: #4e4857 transparent;
+}
+.pog-dashboard .module-nav-group-block + .module-nav-group-block { margin-top: 9px; }
+.pog-dashboard .module-nav-group {
+  margin: 17px 10px 7px;
+  color: #938a9c;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: .1em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.pog-dashboard .module-nav-group-block:first-child .module-nav-group { margin-top: 8px; }
+.pog-dashboard .module-nav-group-items { display: grid; gap: 2px; }
+.pog-dashboard .module-nav-item button.module-nav-button {
+  isolation: isolate;
+  min-height: 42px;
+  padding: 9px 11px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: #bdb7c5;
+  font-size: 13px;
+  line-height: 1.3;
+}
+.pog-dashboard .module-nav-item button.module-nav-button:hover { border-color: #ffffff0d; background: #ffffff0a; color: #fff; }
+.pog-dashboard .module-nav-item button.module-nav-button[aria-current="page"] {
+  border-color: #ab80dc30;
+  color: #f7f0ff;
+  font-weight: 700;
+}
+.pog-dashboard .module-nav-item .active-module-indicator {
+  border: 0;
+  border-radius: 8px;
+  background: linear-gradient(100deg, #8e58c62b, #8e58c60d);
+  box-shadow: inset 2px 0 #b98be9;
+}
+.pog-dashboard .module-nav-icon {
+  display: grid;
+  place-items: center;
+  width: 19px;
+  flex: none;
+  color: #aaa1b4;
+}
+.pog-dashboard .module-nav-item button[aria-current="page"] .module-nav-icon { color: #ccaaff; }
+.pog-dashboard .module-nav-label { min-width: 0; overflow-wrap: anywhere; }
+.pog-dashboard .guild-sidebar-footer {
+  display: grid;
+  gap: 7px;
+  padding-top: 12px;
+  border-top: 1px solid var(--guild-line);
+}
+.pog-dashboard .guild-search-button,
+.pog-dashboard .guild-sidebar-back,
+.pog-dashboard .guild-sidebar-signout {
+  min-height: 39px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  color: #bdb6c6;
+  font-size: 12px;
+  font-weight: 550;
+  text-align: left;
+  text-decoration: none;
+  transition: color .18s ease, background-color .18s ease;
+}
+.pog-dashboard .guild-search-button { border: 1px solid #ffffff1b; background: #ffffff08; }
+.pog-dashboard .guild-search-button kbd {
+  padding: 3px 5px;
+  border: 1px solid #ffffff20;
+  border-radius: 4px;
+  color: #9b92a7;
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+}
+.pog-dashboard .guild-search-button:hover,
+.pog-dashboard .guild-sidebar-back:hover { background: #ffffff0c; color: #fff; }
+.pog-dashboard .guild-sidebar-signout:hover { background: #ef687a14; color: #ffb7c3; }
+.pog-dashboard .guild-sidebar-preferences { margin: 3px 1px; flex-wrap: wrap; }
+
+.pog-dashboard .dashboard-topbar {
+  min-height: 70px;
+  margin-left: 264px;
+  padding: 12px 34px;
+  border-bottom: 1px solid var(--guild-line);
+  background: #151519;
+}
+.pog-dashboard .dashboard-topbar-location { display: grid; gap: 4px; min-width: 0; }
+.pog-dashboard .dashboard-topbar .topbar-label {
+  margin: 0;
+  color: #a79bab;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+.pog-dashboard .dashboard-topbar strong {
+  max-width: 44ch;
+  overflow: hidden;
+  color: #eee8f2;
+  font-size: 14px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pog-dashboard .dashboard-topbar-right { gap: 23px; }
+.pog-dashboard .dashboard-topbar-right > a { color: #b3abbc; font-size: 13px; font-weight: 550; }
+.pog-dashboard .dashboard-topbar-right > a:hover { color: #fff; }
+.pog-dashboard .dashboard-topbar .local-clock time { font-size: 14px; }
+.pog-dashboard .dashboard-workspace { max-width: 1632px; }
+.pog-dashboard .dashboard-server-context {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+  max-width: 1180px;
+  padding: 18px 20px;
+  border: 1px solid var(--guild-line);
+  border-radius: 12px;
+  background: var(--guild-surface);
+}
+.pog-dashboard .dashboard-server-identity { display: flex; align-items: center; gap: 13px; min-width: 0; }
+.pog-dashboard .dashboard-server-avatar { flex: none; width: 52px; height: 52px; border-radius: 10px; }
+.pog-dashboard .dashboard-server-overline {
+  margin: 0 0 3px;
+  color: var(--guild-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+.pog-dashboard .dashboard-server-name {
+  display: block;
+  overflow: hidden;
+  color: var(--guild-text);
+  font-family: var(--font-display), sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pog-dashboard .dashboard-server-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
+.pog-dashboard .dashboard-server-status,
+.pog-dashboard .dashboard-server-members {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 33px;
+  padding: 6px 10px;
+  border: 1px solid #ffffff19;
+  border-radius: 7px;
+  color: #c9c3d0;
+  background: #ffffff06;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.pog-dashboard .dashboard-server-status-dot { width: 7px; height: 7px; border-radius: 50%; background: #98929e; }
+.pog-dashboard .dashboard-server-status.is-online { color: #a7dec4; border-color: #52b78843; background: #2c815a1a; }
+.pog-dashboard .dashboard-server-status.is-online .dashboard-server-status-dot { background: #70d9a1; }
+.pog-dashboard .dashboard-server-status.is-maintenance { color: #f1d5a6; border-color: #d9a45548; background: #c18a2d1a; }
+.pog-dashboard .dashboard-server-status.is-maintenance .dashboard-server-status-dot { background: #eac07c; }
+.pog-dashboard .dashboard-server-ping { color: inherit; opacity: .7; }
+.pog-dashboard .dashboard-server-members svg { color: var(--guild-accent); }
+.pog-dashboard .dashboard-section-heading { max-width: 1180px; margin-top: 28px; }
+.pog-dashboard .dashboard-section-kicker {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--guild-accent);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.pog-dashboard .dashboard-section-heading-main { display: flex; align-items: flex-start; gap: 14px; }
+.pog-dashboard .dashboard-section-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #a77ad43b;
+  border-radius: 10px;
+  background: #9660cc21;
+  color: #c8a4f3;
+}
+.pog-dashboard .dashboard-section-icon svg { width: 20px; height: 20px; }
+.pog-dashboard .dashboard-section-heading h1 {
+  margin: 0;
+  color: var(--guild-text);
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(23px, 2vw, 29px);
+  font-weight: 750;
+  line-height: 1.15;
+  letter-spacing: -.04em;
+}
+.pog-dashboard .dashboard-section-heading p {
+  margin: 6px 0 0;
+  color: var(--guild-muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.pog-dashboard .dashboard-panel-stack { margin-top: 22px; max-width: 1180px; min-width: 0; }
+.pog-dashboard .dashboard-panel { scroll-margin-top: 24px; min-width: 0; }
+.pog-dashboard .dashboard-panel:focus:not(:focus-visible) { outline: none; }
+.pog-dashboard .dashboard-panel:focus-visible { outline: 2px solid #c7a4fa; outline-offset: 5px; border-radius: 4px; }
+.pog-dashboard .dashboard-panel .dashboard-metric-card { min-height: 147px; padding: 17px 18px; }
+.pog-dashboard .dashboard-metric-icon { width: 34px; height: 34px; border-radius: 8px; }
+.pog-dashboard .dashboard-metric-icon svg { width: 18px; height: 18px; }
+.pog-dashboard .dashboard-metric-value {
+  margin-top: 11px;
+  font-family: var(--font-display), sans-serif;
+  font-size: 28px;
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -.05em;
+}
+.pog-dashboard .dashboard-metric-label { margin-top: 7px; color: var(--guild-muted); font-size: 12px; font-weight: 550; line-height: 1.4; }
+
+.pog-dashboard .guild-switcher-trigger:focus-visible,
+.pog-dashboard .guild-switcher-link:focus-visible,
+.pog-dashboard .module-nav-item button:focus-visible,
+.pog-dashboard .guild-search-button:focus-visible,
+.pog-dashboard .guild-sidebar-back:focus-visible,
+.pog-dashboard .guild-sidebar-signout:focus-visible,
+.pog-dashboard .compact-menu-button:focus-visible,
+.pog-dashboard .compact-current-module button:focus-visible,
+.pog-dashboard .module-drawer-links a:focus-visible,
+.pog-dashboard .module-drawer-links button:focus-visible {
+  outline: 2px solid #c7a4fa;
+  outline-offset: 2px;
+}
+.pog-dashboard .guild-switcher-trigger,
+.pog-dashboard .guild-switcher-link,
+.pog-dashboard .module-nav-item button,
+.pog-dashboard .compact-menu-button,
+.pog-dashboard .module-drawer-links a,
+.pog-dashboard .module-drawer-links button { -webkit-tap-highlight-color: transparent; }
+
+.pog-dashboard .compact-dashboard-nav { background: #17171bf5; }
+.pog-dashboard .compact-dashboard-top { display: flex; align-items: center; gap: 12px; padding: 10px 18px; }
+.pog-dashboard .compact-dashboard-top > a { flex: none; }
+.pog-dashboard .compact-server-heading { display: grid; min-width: 0; flex: 1; }
+.pog-dashboard .compact-server-name { color: #f1eaf7; font-size: 13px; font-weight: 700; }
+.pog-dashboard .compact-server-heading small { color: #9892a0; font-size: 10px; }
+.pog-dashboard .compact-menu-button { flex: none; width: 40px; height: 40px; border-radius: 9px; }
+.pog-dashboard .compact-current-module { min-height: 43px; padding: 5px 18px 10px; font-size: 13px; }
+.pog-dashboard .compact-current-module > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 650; }
+.pog-dashboard .compact-current-module > span > span { display: grid; place-items: center; flex: none; }
+.pog-dashboard .compact-current-actions { display: flex; align-items: center; gap: 12px; flex: none; }
+.pog-dashboard .compact-current-actions > button { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid #ffffff1c; border-radius: 8px; }
+.pog-dashboard .module-drawer { background: #1d1c22; color: var(--guild-text); }
+.pog-dashboard .module-drawer-scroll { padding: 15px 18px 20px; }
+.pog-dashboard .module-drawer .module-nav-group-block + .module-nav-group-block { margin-top: 11px; }
+.pog-dashboard .module-drawer .module-nav-item button.module-nav-button { min-height: 44px; font-size: 14px; }
+.pog-dashboard .module-drawer-footer { display: grid; gap: 14px; margin-top: 24px; }
+.pog-dashboard .module-drawer-preferences,
+.pog-dashboard .module-drawer-links { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; }
+.pog-dashboard .module-drawer-links { padding-top: 12px; border-top: 1px solid var(--guild-line); }
+.pog-dashboard .module-drawer-links a,
+.pog-dashboard .module-drawer-links button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 5px 2px;
+  border: 0;
+  background: transparent;
+  color: #c9bed3;
+  font-size: 12px;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+}
+.pog-dashboard .module-drawer-links a:hover,
+.pog-dashboard .module-drawer-links button:hover { color: #fff; }
+.pog-dashboard .module-drawer-links button { margin-left: auto; }
+
+@media (min-width: 1024px) {
+  .pog-dashboard .dashboard-workspace { padding: 29px 38px 56px 302px !important; }
+}
+@media (max-width: 1023px) {
+  .pog-dashboard .dashboard-panel { scroll-margin-top: 130px; }
+  .pog-dashboard .dashboard-workspace { padding: 23px 24px 45px; }
+}
+@media (max-width: 639px) {
+  .pog-dashboard .compact-dashboard-top {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr) auto 40px;
+    gap: 9px;
+    padding: 9px 14px 7px;
+  }
+  .pog-dashboard .compact-dashboard-top .local-clock { min-width: 0; }
+  .pog-dashboard .compact-dashboard-top .local-clock time { font-size: 12px; }
+  .pog-dashboard .compact-dashboard-top .clock-zone { display: none; }
+  .pog-dashboard .compact-current-module { padding: 4px 14px 8px; }
+  .pog-dashboard .compact-current-actions .discord-identity { margin: 0; min-width: 0; }
+  .pog-dashboard .compact-current-actions .discord-identity > span:last-child { display: none; }
+  .pog-dashboard .compact-current-actions .discord-identity img { width: 27px; height: 27px; }
+  .pog-dashboard .dashboard-workspace { padding: 18px 14px 42px; }
+  .pog-dashboard .dashboard-server-context { padding: 15px; }
+  .pog-dashboard .dashboard-server-avatar { width: 43px; height: 43px; }
+  .pog-dashboard .dashboard-server-name { font-size: 16px; }
+  .pog-dashboard .dashboard-server-meta { gap: 6px; }
+  .pog-dashboard .dashboard-server-status,
+  .pog-dashboard .dashboard-server-members { min-height: 30px; padding: 5px 8px; font-size: 10px; }
+  .pog-dashboard .dashboard-section-heading { margin-top: 23px; }
+  .pog-dashboard .dashboard-section-heading h1 { font-size: 24px; }
+  .pog-dashboard .dashboard-section-heading p { font-size: 13px; }
+  .pog-dashboard .dashboard-panel-stack { margin-top: 19px; }
+  .pog-dashboard .dashboard-panel .dashboard-metric-card { min-height: 128px; padding: 14px; }
+  .pog-dashboard .dashboard-metric-value { font-size: 24px; }
+  .pog-dashboard .module-drawer-links button { margin-left: 0; }
+}
+@media (max-width: 360px) {
+  .pog-dashboard .compact-server-heading small { display: none; }
+  .pog-dashboard .compact-dashboard-top .local-clock time { font-size: 11px; }
+}
+
+html[data-theme="light"] .pog-dashboard {
+  --guild-line: #30273d1d;
+  --guild-surface: #fff;
+  --guild-surface-raised: #f6f2f9;
+  --guild-text: #302239;
+  --guild-muted: #6c6176;
+  --guild-accent: #6e3da4;
+}
+html[data-theme="light"] .pog-dashboard .guild-sidebar,
+html[data-theme="light"] .pog-dashboard .dashboard-topbar,
+html[data-theme="light"] .pog-dashboard .compact-dashboard-nav { background: #fbfafd; }
+html[data-theme="light"] .pog-dashboard .guild-sidebar-brand,
+html[data-theme="light"] .pog-dashboard .guild-sidebar-brand-copy strong,
+html[data-theme="light"] .pog-dashboard .dashboard-topbar strong,
+html[data-theme="light"] .pog-dashboard .compact-server-name { color: #302239; }
+html[data-theme="light"] .pog-dashboard .guild-sidebar-brand-copy small,
+html[data-theme="light"] .pog-dashboard .guild-sidebar-label,
+html[data-theme="light"] .pog-dashboard .compact-server-heading small { color: #72677c; }
+html[data-theme="light"] .pog-dashboard .guild-switcher-trigger { border-color: #30273d27; background: #fff; }
+html[data-theme="light"] .pog-dashboard .guild-switcher-trigger:hover,
+html[data-theme="light"] .pog-dashboard .guild-switcher-trigger[aria-expanded="true"] { border-color: #8857b480; background: #faf6fc; }
+html[data-theme="light"] .pog-dashboard .guild-switcher-list { border-color: #30273d26; background: #fff; box-shadow: 0 18px 35px #38244423; }
+html[data-theme="light"] .pog-dashboard .guild-switcher-link { color: #4c3a59; }
+html[data-theme="light"] .pog-dashboard .guild-switcher-link:hover { background: #8857b414; }
+html[data-theme="light"] .pog-dashboard .guild-switcher-name { color: #302239; }
+html[data-theme="light"] .pog-dashboard .guild-switcher-caption,
+html[data-theme="light"] .pog-dashboard .module-nav-group { color: #72677c; }
+html[data-theme="light"] .pog-dashboard .module-nav-item button.module-nav-button { color: #5b5066; }
+html[data-theme="light"] .pog-dashboard .module-nav-item button.module-nav-button:hover { background: #8857b412; color: #34233f; }
+html[data-theme="light"] .pog-dashboard .module-nav-item button.module-nav-button[aria-current="page"] { color: #4b246e; }
+html[data-theme="light"] .pog-dashboard .module-nav-item .active-module-indicator { border-color: #8c5bb129; background: #8653bc18; box-shadow: inset 3px 0 #8753ba; }
+html[data-theme="light"] .pog-dashboard .module-nav-icon { color: #74657f; }
+html[data-theme="light"] .pog-dashboard .module-nav-item button[aria-current="page"] .module-nav-icon { color: #7440a8; }
+html[data-theme="light"] .pog-dashboard .guild-search-button { border-color: #30273d24; background: #fff; }
+html[data-theme="light"] .pog-dashboard .guild-search-button,
+html[data-theme="light"] .pog-dashboard .guild-sidebar-back,
+html[data-theme="light"] .pog-dashboard .guild-sidebar-signout { color: #5e506a; }
+html[data-theme="light"] .pog-dashboard .guild-search-button:hover,
+html[data-theme="light"] .pog-dashboard .guild-sidebar-back:hover { background: #8857b412; color: #3a2845; }
+html[data-theme="light"] .pog-dashboard .guild-search-button kbd { border-color: #30273d26; color: #756980; }
+html[data-theme="light"] .pog-dashboard .dashboard-topbar .topbar-label { color: #7e6e89; }
+html[data-theme="light"] .pog-dashboard .dashboard-topbar-right > a { color: #65566e; }
+html[data-theme="light"] .pog-dashboard .dashboard-server-context { box-shadow: 0 2px 12px #30204009; }
+html[data-theme="light"] .pog-dashboard .dashboard-server-status,
+html[data-theme="light"] .pog-dashboard .dashboard-server-members { border-color: #30273d20; background: #f8f6fa; color: #584d61; }
+html[data-theme="light"] .pog-dashboard .dashboard-server-status.is-online { border-color: #17805243; background: #e9f7ef; color: #176444; }
+html[data-theme="light"] .pog-dashboard .dashboard-server-status.is-maintenance { border-color: #ab751e4f; background: #fcf4e4; color: #795019; }
+html[data-theme="light"] .pog-dashboard .dashboard-section-icon { border-color: #8050b032; background: #8050b015; color: #7140a0; }
+html[data-theme="light"] .pog-dashboard .module-drawer { background: #faf9fc; color: #302239; }
+html[data-theme="light"] .pog-dashboard .module-drawer-links a,
+html[data-theme="light"] .pog-dashboard .module-drawer-links button { color: #624777; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pog-dashboard .guild-switcher-trigger,
+  .pog-dashboard .guild-switcher-link,
+  .pog-dashboard .module-nav-item button,
+  .pog-dashboard .guild-search-button,
+  .pog-dashboard .guild-sidebar-back,
+  .pog-dashboard .guild-sidebar-signout { transition: none; }
+}

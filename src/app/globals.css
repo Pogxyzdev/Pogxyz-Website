@@ -1,0 +1,609 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+
+  /* ---- Emil Kowalski easing křivky (vestavěné CSS jsou „too weak") ---- */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);        /* silný ease-out pro UI (enter, hover) */
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);    /* pohyb/morph na obrazovce */
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);     /* iOS-like křivka (drawer, sheet) */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);  /* jemný přestřel pro hravé prvky */
+
+  /* Doby trvání dle typu prvku (vše < 300 ms pro UI) */
+  --dur-press: 140ms;   /* stisk tlačítka */
+  --dur-fast: 180ms;    /* hover, malé popovery */
+  --dur-base: 240ms;    /* dropdowny, karty */
+  --dur-slow: 320ms;    /* větší přechody */
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-ink-950 text-slate-200 antialiased;
+  /* Klidné jednobarevné fialové nebe (classic bot web) — žádná duha,
+     jen dva violet radiály na tmavém podkladu */
+  background-image:
+    radial-gradient(65rem 55rem at 70% -12%, rgba(122, 58, 237, 0.2), transparent 62%),
+    radial-gradient(50rem 45rem at 5% 100%, rgba(139, 92, 246, 0.1), transparent 58%);
+  background-attachment: fixed;
+}
+
+/* Nadpisy v display fontu (Space Grotesk) — profesionálnější typografie */
+h1, h2, h3 {
+  font-family: var(--font-display), var(--font-inter), system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-brand-300 via-fuchsia-300 to-accent-300 bg-clip-text text-transparent;
+    background-size: 200% auto;
+    animation: gradient-move 5s ease-in-out infinite alternate;
+  }
+
+  .btn {
+    @apply relative inline-flex cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-xl px-5 py-3 text-sm font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400/70;
+    /* Konkrétní properties (ne `all`), silný ease-out, rychlý stisk */
+    transition: transform var(--dur-press) var(--ease-out), box-shadow var(--dur-base) var(--ease-out),
+      background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+    will-change: transform;
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  /* Jemný přejezd světla přes tlačítko při najetí */
+  .btn::after {
+    content: '';
+    @apply pointer-events-none absolute inset-0 -translate-x-full skew-x-12 bg-gradient-to-r from-transparent via-white/20 to-transparent;
+    transition: transform 520ms var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover::after {
+      @apply translate-x-full;
+    }
+  }
+  .btn-primary {
+    @apply btn bg-gradient-to-b from-brand-400 to-brand-600 text-white shadow-glow-sm hover:from-brand-300 hover:to-brand-500 hover:shadow-glow;
+  }
+  .btn-accent {
+    @apply btn bg-gradient-to-b from-accent-300 to-accent-500 text-ink-950 shadow-glow-amber hover:from-accent-200 hover:to-accent-400;
+  }
+  .btn-ghost {
+    @apply btn border border-white/10 bg-white/5 text-slate-200 backdrop-blur hover:border-white/25 hover:bg-white/10;
+  }
+  /* Zvednutí při hoveru jen na zařízeních s myší (touch spouští false hover) */
+  @media (hover: hover) and (pointer: fine) {
+    .btn-primary:hover, .btn-accent:hover, .btn-ghost:hover {
+      transform: translateY(-2px);
+    }
+    .btn-primary:active, .btn-accent:active, .btn-ghost:active {
+      transform: scale(0.97);
+    }
+  }
+
+  .card {
+    @apply rounded-2xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur;
+    transition: transform var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out),
+      background-color var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .card-hover:hover {
+      @apply border-brand-400/40 bg-white/[0.06] shadow-glow-sm;
+      transform: translateY(-4px);
+    }
+  }
+
+  /* Barevný proužek nahoře sekce karty (nastav --tone-* přes inline style/arbitrary) */
+  .card-toned {
+    @apply relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur;
+  }
+  .card-toned::before {
+    content: '';
+    @apply absolute inset-x-0 top-0 h-1;
+    background: linear-gradient(to right, var(--tone-from, #8b5cf6), var(--tone-to, transparent));
+  }
+
+  .input-base {
+    @apply w-full rounded-xl border border-white/10 bg-ink-800 px-3.5 py-2.5 text-sm text-slate-200 outline-none transition-colors focus:border-brand-400/60 focus:ring-2 focus:ring-brand-400/30;
+  }
+
+  /* Brand wordmark „PogXyz" — font Unbounded (intro, logo momenty) */
+  .wordmark {
+    font-family: var(--font-brand), var(--font-display), system-ui, sans-serif;
+  }
+
+  /* Animované podtržení odkazů v navigaci — roste zleva (origin-aware) */
+  .nav-underline {
+    @apply relative;
+  }
+  .nav-underline::after {
+    content: '';
+    @apply absolute inset-x-0 -bottom-1 h-0.5 rounded-full;
+    background: linear-gradient(to right, #a37af9, #e879f9);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 220ms var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .nav-underline:hover::after {
+      transform: scaleX(1);
+    }
+  }
+
+  /* Lesklý pruh přejíždějící přes kartu při hoveru (jako u .btn) */
+  .card-shine {
+    @apply relative overflow-hidden;
+  }
+  .card-shine::after {
+    content: '';
+    @apply pointer-events-none absolute inset-0;
+    transform: translateX(-130%) skewX(-14deg);
+    background: linear-gradient(to right, transparent 30%, rgba(255, 255, 255, 0.12) 50%, transparent 70%);
+    transition: transform 700ms var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .card-shine:hover::after {
+      transform: translateX(130%) skewX(-14deg);
+    }
+  }
+}
+
+@keyframes gradient-move {
+  from { background-position: 0% center; }
+  to { background-position: 100% center; }
+}
+
+/* Pomalu plující barevné bloby (aurora efekt) */
+@keyframes blob-drift {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(32px, -24px) scale(1.12); }
+  100% { transform: translate(-20px, 18px) scale(0.95); }
+}
+.blob-anim { animation: blob-drift 16s ease-in-out infinite alternate; }
+.blob-anim-slow { animation: blob-drift 26s ease-in-out infinite alternate-reverse; }
+
+/* Jemná „grid" textura na pozadí sekcí */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(40rem 40rem at 50% 0%, black, transparent 75%);
+}
+
+/* Občasný záblesk (blesk z bouřkového loga) — velmi jemný */
+@keyframes storm-flash {
+  0%, 96%, 100% { opacity: 0; }
+  97%, 98% { opacity: 0.5; }
+}
+.storm-flash { animation: storm-flash 14s linear infinite; }
+
+/* ------- Noční nebe v pozadí: blikající hvězdy + padající hvězda ------- */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.8); }
+  50% { opacity: 0.9; transform: scale(1.15); }
+}
+.star {
+  position: absolute;
+  border-radius: 9999px;
+  background: white;
+  animation: twinkle 4s ease-in-out infinite;
+}
+@keyframes shooting {
+  0% { transform: translate(0, 0) rotate(-35deg); opacity: 0; }
+  4% { opacity: 1; }
+  12% { transform: translate(-42vw, 28vw) rotate(-35deg); opacity: 0; }
+  100% { transform: translate(-42vw, 28vw) rotate(-35deg); opacity: 0; }
+}
+.shooting-star {
+  position: absolute;
+  width: 110px;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(to left, rgba(255, 255, 255, 0.9), rgba(163, 122, 249, 0.4), transparent);
+  animation: shooting 11s linear infinite;
+}
+
+/* ------- Výstražná páska (Early Access) ------- */
+.hazard-tape {
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(250, 204, 21, 0.88) 0 26px,
+    rgba(12, 10, 16, 0.88) 26px 52px
+  );
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+  border-top: 2px solid rgba(250, 204, 21, 0.5);
+  border-bottom: 2px solid rgba(250, 204, 21, 0.5);
+  backdrop-filter: blur(2px);
+}
+@keyframes tape-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.tape-marquee {
+  display: flex;
+  width: max-content;
+  animation: tape-scroll 18s linear infinite;
+}
+
+/* ------- Stavební kočka: bušení kladivem + jiskry ------- */
+@keyframes hammer-swing {
+  0%, 55%, 100% { transform: rotate(-38deg); }
+  35% { transform: rotate(-38deg); }
+  46% { transform: rotate(26deg); } /* úder */
+  50% { transform: rotate(22deg); } /* odraz */
+}
+.anim-hammer { animation: hammer-swing 1.7s cubic-bezier(0.5, 0, 0.6, 1) infinite; }
+
+@keyframes spark-pop {
+  0%, 44% { opacity: 0; transform: scale(0.2); }
+  48% { opacity: 1; transform: scale(1.25); }
+  58% { opacity: 0; transform: scale(0.4); }
+  100% { opacity: 0; transform: scale(0.2); }
+}
+.anim-spark { animation: spark-pop 1.7s ease-out infinite; }
+
+@keyframes nail-sink {
+  0%, 44% { transform: translateY(0); }
+  48%, 100% { transform: translateY(1.5px); }
+}
+.anim-nail { animation: nail-sink 1.7s ease-out infinite; }
+
+/* ------- Jemné dýchání maskota ------- */
+@keyframes cat-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.018, 1.032); }
+}
+.anim-breathe { animation: cat-breathe 3.4s ease-in-out infinite; }
+
+/* Poletující prach / částice na staveništi */
+@keyframes dust-float {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  15% { opacity: 0.7; }
+  85% { opacity: 0.4; }
+  100% { transform: translateY(-90px) translateX(24px); opacity: 0; }
+}
+.anim-dust { animation: dust-float 7s ease-in-out infinite; }
+
+/* ------- Lounge scéna ------- */
+@keyframes lounge-sway { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+@keyframes lounge-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes note-rise { 0% { transform: translateY(0) rotate(0deg); opacity: 0; } 12% { opacity: 0.85; } 100% { transform: translateY(-130px) rotate(18deg); opacity: 0; } }
+@keyframes lamp-flicker { 0%, 100% { opacity: 0.85; } 45% { opacity: 1; } 60% { opacity: 0.7; } }
+.anim-sway { animation: lounge-sway 4.5s ease-in-out infinite; }
+.anim-bob { animation: lounge-bob 5s ease-in-out infinite; }
+.anim-note { animation: note-rise 5s ease-in-out infinite; }
+.anim-lamp { animation: lamp-flicker 6s ease-in-out infinite; }
+
+/* =====================================================================
+   DASHBOARD SURFACE — profesionální „panelový" vzhled (styl Wick/Sapphire).
+   Aplikuje se přes data-surface="dash" na kořen dashboardu, takže VŠECHNY
+   existující .card/.card-toned panely zdědí nový vzhled bez zásahu do
+   desítek komponent. Místo skla (blur + poloprůhledná bílá) používáme
+   SOLIDNÍ tmavě šedé plochy s jemným okrajem — méně šumu, lepší čitelnost.
+   ===================================================================== */
+[data-surface='dash'] {
+  --panel: #14141b;
+  --panel-hover: #191921;
+  --panel-border: rgba(255, 255, 255, 0.09);
+  --panel-border-strong: rgba(255, 255, 255, 0.16);
+}
+
+/* Vnitřní scroll oblasti dashboardu (výběr rolí, logy, seznamy) — tenčí,
+   fialově tónovaný thumb místo globálního bílého */
+[data-surface='dash'] ::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+[data-surface='dash'] ::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, rgba(163, 122, 249, 0.55), rgba(122, 58, 237, 0.35));
+  border: 3px solid transparent;
+  background-clip: padding-box;
+  border-radius: 999px;
+  min-height: 28px;
+  box-shadow: none;
+}
+[data-surface='dash'] ::-webkit-scrollbar-thumb:hover,
+[data-surface='dash'] ::-webkit-scrollbar-thumb:active {
+  background: rgba(163, 122, 249, 0.8);
+  background-clip: padding-box;
+  border-width: 2.5px;
+}
+:root[data-theme='light'] [data-surface='dash'] ::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, rgba(122, 58, 237, 0.45), rgba(122, 58, 237, 0.28));
+  background-clip: padding-box;
+}
+
+[data-surface='dash'] .card,
+[data-surface='dash'] .card-toned {
+  background-color: var(--panel);
+  border-color: var(--panel-border);
+  border-radius: 14px;
+  backdrop-filter: none;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+@media (hover: hover) and (pointer: fine) {
+  [data-surface='dash'] .card-hover:hover {
+    background-color: var(--panel-hover);
+    border-color: var(--panel-border-strong);
+    box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.7);
+    transform: translateY(-2px);
+  }
+}
+/* Vnořené „podpanely" (řádky pravidel, editory) — o odstín světlejší */
+[data-surface='dash'] .bg-white\/\[0\.02\],
+[data-surface='dash'] .bg-white\/\[0\.03\] {
+  background-color: rgba(255, 255, 255, 0.025);
+}
+[data-surface='dash'] .input-base {
+  background-color: #0e0e14;
+  border-color: var(--panel-border-strong);
+  border-radius: 10px;
+}
+/* Sticky lišta „Uložit" — solidní, ať nepropíjí obsah pod sebou */
+[data-surface='dash'] .bg-ink-900\/80 {
+  background-color: rgba(16, 16, 22, 0.94);
+}
+
+/* Světlý režim: panely bílé, pozadí jemně šedé */
+:root[data-theme='light'] [data-surface='dash'] {
+  --panel: #ffffff;
+  --panel-hover: #fbfaff;
+  --panel-border: rgba(25, 18, 51, 0.09);
+  --panel-border-strong: rgba(25, 18, 51, 0.16);
+}
+/* POZOR na specificitu: obecné světlé pravidlo `:root[data-theme='light'] .card`
+   má (0,3,0) a přebilo by `[data-surface='dash'] .card` (0,2,0) — proto tady
+   barvy nastavujeme explicitně plným selektorem (0,4,0). */
+:root[data-theme='light'] [data-surface='dash'] .card,
+:root[data-theme='light'] [data-surface='dash'] .card-toned {
+  background-color: var(--panel);
+  border-color: var(--panel-border);
+  box-shadow: 0 1px 2px rgba(45, 16, 101, 0.06), 0 8px 24px -18px rgba(45, 16, 101, 0.25);
+}
+:root[data-theme='light'] [data-surface='dash'] .input-base {
+  background-color: #ffffff;
+}
+:root[data-theme='light'] [data-surface='dash'] .bg-ink-900\/80 {
+  background-color: rgba(255, 255, 255, 0.94);
+}
+
+/* Nadpis sekce s akcentním proužkem (Wick styl) */
+.panel-title {
+  @apply relative pl-3 text-sm font-semibold uppercase tracking-wider;
+}
+.panel-title::before {
+  content: '';
+  @apply absolute left-0 top-1/2 h-4 w-1 -translate-y-1/2 rounded-full;
+  background: linear-gradient(to bottom, #a37af9, #7a3aed);
+}
+
+/* =====================================================================
+   SCROLLBARY — plovoucí bílá pilulka místo systémové šedé čárky.
+   POZOR: v Chromiu standardní `scrollbar-width/color` VYPÍNÁ ::-webkit-*
+   styly — proto je necháváme JEN pro Firefox přes @supports.
+   ===================================================================== */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.45) transparent;
+  }
+  :root[data-theme='light'] * {
+    scrollbar-color: rgba(25, 18, 51, 0.35) transparent;
+  }
+}
+::-webkit-scrollbar {
+  width: 13px;
+  height: 13px;
+}
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+/* Úzká bílá „tečka" plovoucí kousek od kraje (průhledný rámeček ji odsadí);
+   při najetí se rozšíří a rozsvítí — deliberate na hover, jemná v klidu. */
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.35));
+  border-radius: 999px;
+  border: 4.5px solid transparent;
+  background-clip: padding-box;
+  min-height: 44px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.85);
+  border-width: 3px;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:active {
+  background: #ffffff;
+  border-width: 3px;
+  background-clip: padding-box;
+}
+:root[data-theme='light'] ::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, rgba(25, 18, 51, 0.4), rgba(25, 18, 51, 0.26));
+  background-clip: padding-box;
+  box-shadow: inset 0 0 0 1px rgba(25, 18, 51, 0.08);
+}
+:root[data-theme='light'] ::-webkit-scrollbar-thumb:hover,
+:root[data-theme='light'] ::-webkit-scrollbar-thumb:active {
+  background: rgba(25, 18, 51, 0.55);
+  background-clip: padding-box;
+}
+
+/* =====================================================================
+   LIGHT MODE — přepíná se atributem data-theme="light" na <html>.
+   Web je psaný dark-first (bílé utility třídy); tady je cíleně přebarvíme.
+   ===================================================================== */
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='light'] body {
+  @apply bg-[#faf8ff] text-[#2a2440];
+  background-image:
+    radial-gradient(60rem 60rem at 70% -10%, rgba(139, 92, 246, 0.13), transparent 60%),
+    radial-gradient(42rem 42rem at 0% 30%, rgba(217, 70, 239, 0.07), transparent 55%),
+    radial-gradient(50rem 45rem at 100% 80%, rgba(250, 204, 21, 0.08), transparent 55%),
+    radial-gradient(45rem 40rem at 10% 100%, rgba(122, 58, 237, 0.06), transparent 55%);
+}
+
+/* Noční dekorace ve dne schováme */
+:root[data-theme='light'] .star,
+:root[data-theme='light'] .shooting-star,
+:root[data-theme='light'] .storm-flash {
+  display: none;
+}
+
+/* --- Texty --- */
+:root[data-theme='light'] .text-white { color: #191233; }
+:root[data-theme='light'] .text-slate-100,
+:root[data-theme='light'] .text-slate-200 { color: #241d3d; }
+:root[data-theme='light'] .text-slate-300 { color: #3b3358; }
+:root[data-theme='light'] .text-slate-300\/80 { color: rgba(59, 51, 88, 0.8); }
+:root[data-theme='light'] .text-slate-400 { color: #5a5476; }
+:root[data-theme='light'] .text-slate-500 { color: #736d8c; }
+:root[data-theme='light'] .hover\:text-white:hover { color: #191233; }
+:root[data-theme='light'] .text-brand-100 { color: #491d95; }
+:root[data-theme='light'] .text-brand-200 { color: #5821b6; }
+:root[data-theme='light'] .text-brand-300 { color: #6928d9; }
+:root[data-theme='light'] .text-accent-300,
+:root[data-theme='light'] .text-accent-200 { color: #a16207; }
+:root[data-theme='light'] .text-amber-200,
+:root[data-theme='light'] .text-amber-300 { color: #92610a; }
+:root[data-theme='light'] .text-amber-200\/90 { color: rgba(146, 97, 10, 0.95); }
+:root[data-theme='light'] .text-emerald-300,
+:root[data-theme='light'] .text-emerald-400 { color: #047857; }
+:root[data-theme='light'] .text-rose-300 { color: #be123c; }
+:root[data-theme='light'] .text-red-300,
+:root[data-theme='light'] .text-red-400 { color: #b91c1c; }
+:root[data-theme='light'] .text-sky-300 { color: #0369a1; }
+:root[data-theme='light'] .text-fuchsia-300 { color: #a21caf; }
+
+/* --- Poloprůhledné bílé plochy → jemné inkoustové na světlém --- */
+:root[data-theme='light'] .bg-white\/5,
+:root[data-theme='light'] .bg-white\/\[0\.02\],
+:root[data-theme='light'] .bg-white\/\[0\.03\],
+:root[data-theme='light'] .bg-white\/\[0\.04\] { background-color: rgba(25, 18, 51, 0.04); }
+:root[data-theme='light'] .bg-white\/\[0\.05\],
+:root[data-theme='light'] .bg-white\/\[0\.06\],
+:root[data-theme='light'] .bg-white\/\[0\.07\],
+:root[data-theme='light'] .bg-white\/10 { background-color: rgba(25, 18, 51, 0.07); }
+:root[data-theme='light'] .bg-white\/15 { background-color: rgba(25, 18, 51, 0.14); }
+:root[data-theme='light'] .hover\:bg-white\/5:hover { background-color: rgba(25, 18, 51, 0.05); }
+:root[data-theme='light'] .hover\:bg-white\/10:hover,
+:root[data-theme='light'] .hover\:bg-white\/\[0\.07\]:hover,
+:root[data-theme='light'] .hover\:bg-white\/\[0\.06\]:hover { background-color: rgba(25, 18, 51, 0.08); }
+
+/* --- Tmavé ink plochy → bílé karty --- */
+:root[data-theme='light'] .bg-ink-950 { background-color: #faf8ff; }
+:root[data-theme='light'] .bg-ink-900 { background-color: #ffffff; }
+:root[data-theme='light'] .bg-ink-800 { background-color: #ffffff; }
+:root[data-theme='light'] .bg-ink-900\/80 { background-color: rgba(255, 255, 255, 0.86); }
+:root[data-theme='light'] .bg-ink-900\/85 { background-color: rgba(255, 255, 255, 0.88); }
+:root[data-theme='light'] .bg-ink-900\/90 { background-color: rgba(255, 255, 255, 0.92); }
+:root[data-theme='light'] .bg-ink-900\/95 { background-color: rgba(255, 255, 255, 0.96); }
+:root[data-theme='light'] .bg-ink-950\/80 { background-color: rgba(250, 248, 255, 0.86); }
+:root[data-theme='light'] .bg-ink-950\/95 { background-color: rgba(250, 248, 255, 0.96); }
+:root[data-theme='light'] .shadow-black\/60,
+:root[data-theme='light'] .shadow-black\/40,
+:root[data-theme='light'] .shadow-black\/30 { --tw-shadow-color: rgba(45, 16, 101, 0.16); --tw-shadow: var(--tw-shadow-colored); }
+
+/* --- Okraje a ringy --- */
+:root[data-theme='light'] .border-white\/5 { border-color: rgba(25, 18, 51, 0.06); }
+:root[data-theme='light'] .border-white\/10 { border-color: rgba(25, 18, 51, 0.1); }
+:root[data-theme='light'] .border-white\/15 { border-color: rgba(25, 18, 51, 0.13); }
+:root[data-theme='light'] .border-white\/20,
+:root[data-theme='light'] .border-white\/25 { border-color: rgba(25, 18, 51, 0.17); }
+:root[data-theme='light'] .hover\:border-white\/25:hover { border-color: rgba(25, 18, 51, 0.2); }
+:root[data-theme='light'] .ring-white\/10 { --tw-ring-color: rgba(25, 18, 51, 0.12); }
+:root[data-theme='light'] .divide-white\/5 > :not([hidden]) ~ :not([hidden]) { border-color: rgba(25, 18, 51, 0.06); }
+:root[data-theme='light'] .divide-white\/10 > :not([hidden]) ~ :not([hidden]) { border-color: rgba(25, 18, 51, 0.1); }
+
+/* --- Gradienty postavené na ink barvách (sidebar, hlavičky) --- */
+:root[data-theme='light'] .from-ink-900\/70 { --tw-gradient-from: rgba(255, 255, 255, 0.82) var(--tw-gradient-from-position); --tw-gradient-to: rgb(255 255 255 / 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+:root[data-theme='light'] .via-ink-900\/50 { --tw-gradient-to: rgb(255 255 255 / 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), rgba(250, 248, 255, 0.6) var(--tw-gradient-via-position), var(--tw-gradient-to); }
+:root[data-theme='light'] .to-brand-950\/30 { --tw-gradient-to: rgba(139, 92, 246, 0.08) var(--tw-gradient-to-position); }
+:root[data-theme='light'] .via-ink-800\/60 { --tw-gradient-to: rgb(255 255 255 / 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), rgba(255, 255, 255, 0.65) var(--tw-gradient-via-position), var(--tw-gradient-to); }
+:root[data-theme='light'] .from-brand-600\/25 { --tw-gradient-from: rgba(122, 58, 237, 0.14) var(--tw-gradient-from-position); --tw-gradient-to: rgb(122 58 237 / 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+:root[data-theme='light'] .to-fuchsia-600\/15 { --tw-gradient-to: rgba(192, 38, 211, 0.09) var(--tw-gradient-to-position); }
+
+/* --- Sdílené komponenty --- */
+:root[data-theme='light'] .card,
+:root[data-theme='light'] .card-toned {
+  border-color: rgba(25, 18, 51, 0.08);
+  background-color: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 10px 30px -18px rgba(45, 16, 101, 0.18);
+}
+:root[data-theme='light'] .btn-ghost {
+  border-color: rgba(25, 18, 51, 0.12);
+  background-color: rgba(255, 255, 255, 0.65);
+  color: #241d3d;
+}
+:root[data-theme='light'] .btn-ghost:hover {
+  border-color: rgba(25, 18, 51, 0.22);
+  background-color: rgba(255, 255, 255, 0.9);
+}
+:root[data-theme='light'] .btn::after {
+  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.45), transparent);
+}
+:root[data-theme='light'] .input-base {
+  border-color: rgba(25, 18, 51, 0.14);
+  background-color: #ffffff;
+  color: #241d3d;
+}
+:root[data-theme='light'] .bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(25, 18, 51, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(25, 18, 51, 0.05) 1px, transparent 1px);
+}
+:root[data-theme='light'] .card-shine::after {
+  background: linear-gradient(to right, transparent 30%, rgba(139, 92, 246, 0.1) 50%, transparent 70%);
+}
+:root[data-theme='light'] .shadow-black\/50 { --tw-shadow-color: rgba(45, 16, 101, 0.18); --tw-shadow: var(--tw-shadow-colored); }
+
+/* Failsafe intra: kdyby hydratace selhala / JS nedoběhl, overlay se po 3,2 s
+   schová čistým CSS — stránka nikdy nezůstane zablokovaná. Při normálním
+   běhu React overlay odmountuje dřív, než se tahle animace vůbec spustí. */
+@keyframes intro-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+.intro-failsafe {
+  animation: intro-failsafe 0.4s ease 5.6s forwards;
+}
+
+/* Běžící kočka v intru — cval nohou (dvě skupiny v protifázi) + hopsání těla */
+@keyframes cat-run-legs {
+  0%, 100% { transform: rotate(30deg); }
+  50% { transform: rotate(-30deg); }
+}
+.cat-leg-a { animation: cat-run-legs 0.26s ease-in-out infinite; }
+.cat-leg-b { animation: cat-run-legs 0.26s ease-in-out infinite; animation-delay: -0.13s; }
+@keyframes cat-run-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+.cat-run-bob { animation: cat-run-bob 0.26s ease-in-out infinite; }
+
+/* Přístupnost: bez animací pro uživatele s omezeným pohybem */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+

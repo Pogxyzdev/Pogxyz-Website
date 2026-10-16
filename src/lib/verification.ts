@@ -1,0 +1,5 @@
+export type VerificationConfig={enabled:boolean;roleId:string|null;logChannelId:string|null;minAccountDays:number;title:string;description:string;revision?:string};
+export const defaultVerification:VerificationConfig={enabled:false,roleId:null,logChannelId:null,minAccountDays:7,title:'Ověření členů / Member verification',description:'Přihlas se přes Discord a dokonči bezpečnostní kontrolu. / Sign in with Discord and complete the security check.'};
+export const unsafeVerificationPermissions=[1,2,3,4,5,13,17,27,28,29,30,40].reduce((mask,bit)=>mask|(1n<<BigInt(bit)),0n);
+export function safeVerificationRole(role:{id:string;managed?:boolean;permissions?:string;position:number}|undefined,guildId:string,highest=Infinity){try{return !!role&&role.id!==guildId&&!role.managed&&role.position<highest&&typeof role.permissions==='string'&&(BigInt(role.permissions)&unsafeVerificationPermissions)===0n;}catch{return false;}}
+export function discordAccountAge(id:string,now=Date.now()){if(!/^\d{17,20}$/.test(id))return -1;return (now-(Number(BigInt(id)>>22n)+1420070400000))/86400000;}

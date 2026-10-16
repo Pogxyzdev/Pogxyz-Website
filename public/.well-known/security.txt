@@ -1,0 +1,12 @@
+# Zásady odpovědného hlášení zranitelností PogXyz
+# Responsible disclosure policy — RFC 9116
+
+Contact: https://discord.gg/x8Kpzwaxzs
+Expires: 2027-01-01T00:00:00.000Z
+Preferred-Languages: cs, en
+Canonical: https://www.pogxyzbot.com/.well-known/security.txt
+
+# Našel/našla jsi bezpečnostní chybu? Ozvi se nám na support serveru výše.
+# Prosíme, nezneužívej ji a dej nám čas na opravu. Děkujeme! 💜
+# Found a security issue? Reach us on the support server above.
+# Please don't exploit it and give us time to fix it. Thank you!

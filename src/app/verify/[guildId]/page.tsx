@@ -1,0 +1,8 @@
+import {auth} from '@/auth';
+import {notFound} from 'next/navigation';
+import {getGuildConfig} from '@/lib/redis';
+import {getLocale} from '@/lib/i18n-server';
+import {VerificationForm} from './VerificationForm';
+import {Navbar} from '@/components/Navbar';
+export const dynamic='force-dynamic';
+export default async function VerificationPage({params}:{params:Promise<{guildId:string}>}){const {guildId}=await params;if(!/^\d{17,20}$/.test(guildId))notFound();const [cfg,session,lang]=await Promise.all([getGuildConfig(guildId),auth(),getLocale()]);const c=cfg?.verification,cs=lang==='cs';return <><Navbar lang={lang} user={session?.user?{name:session.user.name,image:session.user.image}:null}/><main className="container-page py-16"><section className="card mx-auto max-w-xl space-y-6 p-8"><img src="/pogxyz-logo.png" width="72" height="72" alt="Pogxyz" className="rounded-2xl"/><p className="text-xs uppercase tracking-widest text-brand-300">Pogxyz · Discord verification</p><h1 className="text-3xl font-bold">{c?.title||(cs?'Ověření členství':'Member verification')}</h1>{c?.enabled?<><p className="whitespace-pre-wrap break-words leading-relaxed text-slate-300">{c.description}</p><p className="text-sm text-slate-400">{cs?'Minimální stáří účtu: ':'Minimum account age: '}{c.minAccountDays}{cs?' dní.':' days.'}</p>{session?.user&&<p>{cs?'Ověřovaný účet: ':'Account: '}<strong>{session.user.name}</strong></p>}<VerificationForm guild={guildId} user={session?.discordId} revision={c.revision||''} lang={lang} siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY||''}/></>:<p>{cs?'Tento server nemá ověřování zapnuté.':'This server has not enabled verification.'}</p>}</section></main></>;}

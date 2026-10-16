@@ -1,0 +1,9 @@
+.review-tools {display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:18px;border:1px solid #ffffff15;border-radius:12px;background:#17131c;}
+.review-tools .input-base {flex:1;min-width:200px;}
+.review-workbench {padding:18px;background:#9d78c40a;border:1px solid #ac88d025;border-radius:10px;}
+.review-workbench .input-base {font-size:15px;}
+.staff-shell aside nav {overflow-x:auto;}
+.staff-shell .card p {overflow-wrap:anywhere;}
+html[data-theme=light] .review-tools {background:#fff;border-color:#ddd0e7;}
+
+.staff-triage{display:flex;align-items:center;gap:20px;padding:22px;border:1px solid #a68ac52c;border-radius:16px;background:#a68ac507}.staff-triage>div{margin-right:auto}.staff-triage p{font-size:14px;color:#aba0b9;margin-top:5px}.staff-triage button{display:flex;flex-direction:column;text-align:left;padding:10px 20px;border-left:1px solid #a68ac530;font-size:14px;color:#bca8d7}.staff-triage button strong{font-size:25px;color:#eee6f8}.staff-triage button:hover{background:#a68ac50f}@media(max-width:640px){.staff-triage{flex-wrap:wrap;gap:10px}.staff-triage>div{width:100%}.staff-triage button{flex:1;padding:10px}}

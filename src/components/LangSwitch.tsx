@@ -1,0 +1,8 @@
+'use client';
+import {useTransition} from 'react';
+import {useRouter} from 'next/navigation';
+import {CompactMenu} from './CompactMenu';
+import {LoadingSpinner} from './LoadingSpinner';
+import type {Locale} from '@/lib/i18n';
+function Flag({lang}:{lang:Locale}){return lang==='cs'?<svg width="24" height="16" viewBox="0 0 30 20" aria-hidden="true"><path fill="#fff" d="M0 0h30v20H0z"/><path fill="#d92137" d="M0 10h30v10H0z"/><path fill="#1655a1" d="m0 0 15 10L0 20z"/></svg>:<svg width="24" height="16" viewBox="0 0 30 20" aria-hidden="true"><path fill="#193875" d="M0 0h30v20H0z"/><path stroke="#fff" strokeWidth="5" d="m0 0 30 20M30 0 0 20"/><path stroke="#d92137" strokeWidth="2" d="m0 0 30 20M30 0 0 20"/><path stroke="#fff" strokeWidth="7" d="M15 0v20M0 10h30"/><path stroke="#d92137" strokeWidth="4" d="M15 0v20M0 10h30"/></svg>;}
+export function LangSwitch({lang}:{lang:Locale}){const router=useRouter(),[pending,start]=useTransition();return <CompactMenu label={<><Flag lang={lang}/><span>{lang==='cs'?'Čeština':'English'}</span>{pending&&<LoadingSpinner small/>}</>}>{close=><>{(['cs','en'] as const).map(next=><button key={next} role="menuitemradio" aria-checked={lang===next} disabled={pending} onClick={()=>{close();if(next===lang)return;document.cookie='pogxyz_lang='+next+'; path=/; max-age=31536000; samesite=lax';start(()=>router.refresh());}}><Flag lang={next}/><span>{next==='cs'?'Čeština':'English'}</span>{next===lang&&<span className="language-check" aria-hidden="true">✓</span>}</button>)}</>}</CompactMenu>;}

@@ -1,0 +1,3 @@
+'use client';
+import {useWebLocale} from './LocaleProvider';
+export function LoadingSpinner({label,small=false}:{label?:string;small?:boolean}){const lang=useWebLocale();return <span className={small?'loading-indicator small':'loading-indicator'} role="status"><span className="loading-ring" aria-hidden="true"/><span className={small?'sr-only':''}>{label??(lang==='en'?'Loading…':'Načítání…')}</span></span>;}
