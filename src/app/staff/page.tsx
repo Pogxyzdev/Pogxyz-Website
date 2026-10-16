@@ -1,6 +1,8 @@
 import { getStaffJournal } from '@/lib/staff-journal';
 import { getMaintenanceNotice } from '@/lib/maintenance-store';
 import { MaintenancePanel } from './MaintenancePanel';
+import { GateKeeperPanel } from './GateKeeperPanel';
+import { getGateCredentials, getGateRoles } from '@/lib/gate-store';
 import { StaffDiagnostics } from './StaffDiagnostics';
 import { StaffJournal } from './StaffJournal';
 import { LocalClock } from '@/components/LocalClock';
@@ -107,7 +109,16 @@ export default async function StaffPage() {
   );
   const appsNotify = await getAppsNotify();
   const appsBoard = await getAppsBoard();
+
+  // Vrátný: vydané přístupy (bez otisků hesel) + role publikované vrátným botem.
+  // Při výpadku databáze nezobrazujeme „prázdný seznam“, ale předáme panelu chybový stav.
+  const [gateCredsRaw, gateRoles] = await Promise.all([
+    getGateCredentials().catch(() => null),
+    getGateRoles().catch(() => null),
+  ]);
+  const gateCreds = (gateCredsRaw ?? []).map((c) => ({ id: c.id, name: c.name, roles: c.roles, createdAt: c.createdAt, createdBy: c.createdBy }));
   const isSenior = seniorStaffIds().includes(check.discordId);
+  const isHeadAdmin = HEAD_ADMIN_IDS.some((id) => id === check.discordId);
   const pendingApps = Object.values(subsByForm).flat().filter((s) => s.status === 'pending').length;
 
   return (
@@ -180,6 +191,11 @@ export default async function StaffPage() {
             }
             applications={
               <ApplicationsAdmin lang={lang} forms={appForms} subsByForm={subsByForm} notifyChannelId={appsNotify.channelId} boardChannelId={appsBoard.channelId} isSenior={isSenior} viewerId={check.discordId} />
+            }
+            gate={
+              isHeadAdmin
+                ? <GateKeeperPanel lang={lang} credentials={gateCreds} roles={gateRoles ?? []} unavailable={gateCredsRaw === null} rolesUnavailable={gateRoles === null} />
+                : null
             }
           />
         </div>

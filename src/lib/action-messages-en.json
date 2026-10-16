@@ -215,5 +215,15 @@
   "Už jsi ověřený. / You are already verified.": "You are already verified.",
   "Nastavení se změnilo. Obnov stránku. / Settings changed. Refresh the page.": "Settings changed. Refresh the page.",
   "Ověření dokončeno. Vrať se na Discord. / Verified. Return to Discord.": "Verified. Return to Discord.",
-  "Role přidělena; zápis do logu selhal. / Role granted; audit log could not be written.": "Role granted; audit log could not be written."
+  "Role přidělena; zápis do logu selhal. / Role granted; audit log could not be written.": "Role granted; audit log could not be written.",
+  "Neplatné ID rolí. / Invalid role IDs.": "Invalid role IDs.",
+  "Zadej jméno nebo poznámku (1–60 znaků). / Enter a name or note (1–60 characters).": "Enter a name or note (1–60 characters).",
+  "Lze přiřadit nejvýše 10 rolí. / At most 10 roles can be assigned.": "At most 10 roles can be assigned.",
+  "Dosažen limit přístupů — nejprve některé odeber. / Credential limit reached — remove some first.": "Credential limit reached — remove some first.",
+  "Nepodařilo se vygenerovat ID, zkus to znovu. / Could not generate an ID, try again.": "Could not generate an ID, try again.",
+  "Přístup vytvořen — heslo se zobrazí jen jednou, hned si ho zkopíruj. / Access created — the password is shown only once, copy it now.": "Access created — the password is shown only once, copy it now.",
+  "Přístup nenalezen — možná ho mezitím někdo odebral. / Credential not found — it may have been removed meanwhile.": "Credential not found — it may have been removed meanwhile.",
+  "Neplatné ID přístupu. / Invalid credential ID.": "Invalid credential ID.",
+  "Přístup odebrán. / Credential removed.": "Credential removed.",
+  "Zápis do databáze selhal. / Database write failed.": "Database write failed."
 }
