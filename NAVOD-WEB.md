@@ -15,7 +15,7 @@ Dashboard se s botem propojí přes sdílenou databázi **Upstash Redis**.
 3. Po vytvoření najdeš v detailu sekci **REST API** → zkopíruj:
    - `UPSTASH_REDIS_REST_URL`
    - `UPSTASH_REDIS_REST_TOKEN`
-4. **Stejné dvě hodnoty** vložíš jak do **bota** (`.env` na PebbleHostu), tak do
+4. **Stejné dvě hodnoty** vložíš jak do **bota** (`.env` na bot hostingu, např. Sparked Host), tak do
    **webu** (Vercel, krok 3). Tím jsou propojené.
 
 Hudební příkazy používají stejné Redis proměnné na bot hostingu. Pro samotné

@@ -1,8 +1,9 @@
 import 'server-only';
+import {upstashEnv} from './upstash-env';
 export const CONTROL_KEY='pogxyz:executive:control';
 export type ExecutiveState={version:1;revision:string;mode:'normal'|'maintenance'|'lockdown'|'resuming';updatedAt:number};
 export async function controlCommand(command:unknown[]){
- const url=process.env.UPSTASH_REDIS_REST_URL,token=process.env.UPSTASH_REDIS_REST_TOKEN;
+ const {url,token}=upstashEnv();
  if(!url||!token)throw Error('Control database unavailable');
  const r=await fetch(url,{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(command),cache:'no-store',signal:AbortSignal.timeout(3500)});
  if(!r.ok)throw Error('Control database unavailable');

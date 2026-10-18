@@ -1,11 +1,16 @@
 import { ERROR_LOG_LUA } from './error-log-protocol';
 import { Redis } from '@upstash/redis';
+import { upstashEnv } from './upstash-env';
 
 // Stejná databáze, kterou používá bot. Klíče musí odpovídat botovi (index.js).
 // Klient se vytvoří „líně" až při prvním použití, aby build nespadl bez env proměnných.
 let _redis: Redis | null = null;
 export function redisClient(): Redis {
-  if (!_redis) _redis = Redis.fromEnv();
+  if (!_redis) {
+    const { url, token } = upstashEnv();
+    if (!url || !token) throw Error('UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN chybí');
+    _redis = new Redis({ url, token });
+  }
   return _redis;
 }
 
