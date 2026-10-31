@@ -14,7 +14,7 @@ export default async function PrivacyPage() {
     return (
       <LegalPage
         title="🔒 Privacy Policy & GDPR"
-        updated="31 October 2026"
+        updated="12 July 2026"
         intro="This policy covers the Pogxyz bot, including its event and economy features and the pogxyzbot.com website. We collect only what the features genuinely need — nothing more."
       >
         <LegalSection icon="🛡️" tone={0} title="Who is the data controller">
@@ -44,26 +44,6 @@ export default async function PrivacyPage() {
           </ul>
         </LegalSection>
 
-        <LegalSection icon="🛡️" tone={5} title="Pogxyz Shield — AI moderation (only if a server enables it)">
-          <p>
-            Shield is optional. Only a server admin can enable it, and only after explicitly confirming they understand the
-            processing described below. On servers where it is off, none of this happens.
-          </p>
-          <ul className="space-y-1.5">
-            <LegalItem icon="⚙️">Every message is first checked by our local engine inside the bot — nothing is sent anywhere or stored.</LegalItem>
-            <LegalItem icon="🤖">Only <strong className="text-white">suspicious</strong> messages, together with a few (max. 6) earlier messages from the channel, are sent for assessment to Anthropic’s Claude AI. Names and Discord IDs are removed first — authors are replaced with codes (U1, U2…) and links are shortened.</LegalItem>
-            <LegalItem icon="🗂️">When Shield acts, we store a case record: user and channel ID, category, severity, reasoning, the action taken and a <strong className="text-white">short excerpt of the message (max. 300 characters)</strong>. It is deleted automatically after 7, 14 or 30 days (per server setting); admins can delete it earlier at any time.</LegalItem>
-            <LegalItem icon="📊">Aggregate statistics (only case counts per category) are kept for 35 days. When a case is marked as a false positive we keep only a fingerprint (hash) of the message, not its text.</LegalItem>
-            <LegalItem icon="⚖️">Shield makes automated decisions with limited impact — hiding a message or a temporary timeout. <strong className="text-white">It never bans.</strong> The server team sees every action and you have the right to human review via the “Appeal” button in the DM (Art. 22(3) GDPR).</LegalItem>
-            <LegalItem icon="💛">If a message suggests you are not okay, Shield does not punish you — it sends you crisis-line resources and quietly lets the server team know.</LegalItem>
-          </ul>
-          <p>
-            The legal basis is the legitimate interest in community safety and protecting its members (Art. 6(1)(f) GDPR).
-            Under Anthropic’s commercial terms, API data is not used to train AI models by default. Use{' '}
-            <code>/shield info</code> at any time to check whether Shield is enabled on a server.
-          </p>
-        </LegalSection>
-
         <LegalSection icon="🌐" tone={4} title="What the website processes">
           <p>
             When you sign in via Discord OAuth2 the website receives your Discord ID, username, avatar and server list —
@@ -88,7 +68,7 @@ export default async function PrivacyPage() {
 
         <LegalSection icon="🚫" tone={5} title="What we do NOT store">
           <ul className="space-y-1.5">
-            <LegalItem icon="💬">the content of regular messages (we only count them in aggregate; prefix commands are processed in memory) — the only exception is a short excerpt of a message flagged by Pogxyz Shield (see above),</LegalItem>
+            <LegalItem icon="💬">the content of regular messages (we only count them in aggregate; prefix commands are processed in memory),</LegalItem>
             <LegalItem icon="🔑">passwords (login is handled entirely by Discord),</LegalItem>
             <LegalItem icon="💳">payment details (payments are processed by Ko-fi),</LegalItem>
             <LegalItem icon="📍">IP addresses, device fingerprints or location data in our database.</LegalItem>
@@ -103,7 +83,6 @@ export default async function PrivacyPage() {
           <ul className="space-y-1.5">
             <LegalItem icon="⏳">giveaway entries are deleted automatically 14 days after the giveaway ends,</LegalItem>
             <LegalItem icon="⏳">statistics are kept for 31 days, moderation logs and error logs are capped,</LegalItem>
-            <LegalItem icon="⏳">Pogxyz Shield cases are deleted automatically after 7–30 days (per server setting), their aggregate counts after 35 days,</LegalItem>
             <LegalItem icon="⏳">when a bot is removed from a server, all of that server&apos;s data is <strong className="text-white">deleted automatically and irreversibly within 7 days</strong> (a grace period in case of an accidental kick); you can request immediate deletion on the support server.</LegalItem>
           </ul>
         </LegalSection>
@@ -119,8 +98,7 @@ export default async function PrivacyPage() {
           <p>We never sell data. Data is processed by these services solely to run the project:</p>
           <ul className="space-y-1.5">
             <LegalItem icon="💬">Discord (platform), 🗄️ Upstash (database), ▲ Vercel (website hosting),</LegalItem>
-            <LegalItem icon="🖥️">PebbleHost (bot hosting), ☁️ Cloudflare (Turnstile), ☕ Ko-fi (payments),</LegalItem>
-            <LegalItem icon="🧠">Anthropic (Claude AI) — only for Pogxyz Shield on servers that enabled it, and only pseudonymised text of suspicious messages.</LegalItem>
+            <LegalItem icon="🖥️">PebbleHost (bot hosting), ☁️ Cloudflare (Turnstile), ☕ Ko-fi (payments).</LegalItem>
           </ul>
           <p>
             Some providers operate outside the EU (USA). Transfers rely on the EU Standard Contractual Clauses (SCC) or an
@@ -145,10 +123,8 @@ export default async function PrivacyPage() {
           <p>
             To exercise any right, contact us on the{' '}
             <a href={SUPPORT_INVITE} target="_blank" rel="noopener noreferrer" className="text-brand-300 hover:text-brand-200">support server</a>{' '}
-            — we respond without undue delay, at the latest within 30 days. The only automated decision-making is done by
-            Pogxyz Shield (only on servers that enabled it) and has limited impact — hiding a message or a temporary
-            timeout, always with the option of human review. We do no profiling for advertising or other purposes, and the
-            service is not directed at children under 13.
+            — we respond without undue delay, at the latest within 30 days. We perform no automated decision-making or
+            profiling, and the service is not directed at children under 13.
           </p>
         </LegalSection>
       </LegalPage>
@@ -158,7 +134,7 @@ export default async function PrivacyPage() {
   return (
     <LegalPage
       title="🔒 Zásady ochrany soukromí & GDPR"
-      updated="31. 10. 2026"
+      updated="12. 7. 2026"
       intro="Tyto zásady pokrývají bota Pogxyz včetně jeho eventů a ekonomiky i web pogxyzbot.com. Sbíráme jen to, co funkce doopravdy potřebují — nic víc."
     >
       <LegalSection icon="🛡️" tone={0} title="Kdo je správcem údajů">
@@ -188,26 +164,6 @@ export default async function PrivacyPage() {
         </ul>
       </LegalSection>
 
-      <LegalSection icon="🛡️" tone={5} title="Pogxyz Shield — AI moderace (jen pokud ji server zapne)">
-        <p>
-          Shield je volitelná funkce. Zapnout ji může jen správce serveru a jen po výslovném potvrzení, že rozumí
-          zpracování popsanému níže. Na serverech, kde je vypnutá, se nic z toho neděje.
-        </p>
-        <ul className="space-y-1.5">
-          <LegalItem icon="⚙️">Každou zprávu nejdřív zkontroluje náš lokální engine přímo v botovi — nic se nikam neposílá ani neukládá.</LegalItem>
-          <LegalItem icon="🤖">Jen <strong className="text-white">podezřelé</strong> zprávy se spolu s několika (max. 6) předchozími zprávami z kanálu pošlou k posouzení AI Claude společnosti Anthropic. Před odesláním odstraníme jména i Discord ID — autoři jsou nahrazeni zkratkami (U1, U2…) a odkazy zkráceny.</LegalItem>
-          <LegalItem icon="🗂️">Když Shield zasáhne, uložíme záznam případu: ID uživatele a kanálu, kategorii, závažnost, zdůvodnění, provedené opatření a <strong className="text-white">zkrácený úryvek zprávy (max. 300 znaků)</strong>. Záznam se automaticky smaže po 7, 14 nebo 30 dnech (podle nastavení serveru); správce ho může smazat kdykoli dřív.</LegalItem>
-          <LegalItem icon="📊">Souhrnné statistiky (jen počty případů podle kategorií) držíme 35 dní. Při označení „falešný poplach“ si pamatujeme jen otisk (hash) zprávy, ne její text.</LegalItem>
-          <LegalItem icon="⚖️">Shield činí automatizovaná rozhodnutí s omezeným dopadem — skrytí zprávy nebo dočasné ztlumení. <strong className="text-white">Nikdy nebanuje.</strong> Každý zásah vidí tým serveru a ty máš právo na lidské přezkoumání: tlačítko „Odvolat se“ v soukromé zprávě (čl. 22 odst. 3 GDPR).</LegalItem>
-          <LegalItem icon="💛">Pokud zpráva naznačuje, že ti není dobře, Shield tě netrestá — pošle ti kontakty na krizové linky a diskrétně upozorní tým serveru.</LegalItem>
-        </ul>
-        <p>
-          Právním základem je oprávněný zájem na bezpečí komunity a ochraně jejích členů (čl. 6 odst. 1 písm. f) GDPR).
-          Data z API se podle smluvních podmínek Anthropic ve výchozím stavu nepoužívají k trénování AI modelů.
-          Příkazem <code>/shield info</code> si kdykoli ověříš, jestli je Shield na serveru zapnutý.
-        </p>
-      </LegalSection>
-
       <LegalSection icon="🌐" tone={4} title="Co zpracovává web">
         <p>
           Při přihlášení přes Discord OAuth2 web získává tvé Discord ID, uživatelské jméno, avatar a seznam serverů —
@@ -232,7 +188,7 @@ export default async function PrivacyPage() {
 
       <LegalSection icon="🚫" tone={5} title="Co neukládáme">
         <ul className="space-y-1.5">
-          <LegalItem icon="💬">obsah běžných zpráv (počítáme jen souhrnné počty; prefix příkazy se zpracují v paměti) — jedinou výjimkou je zkrácený úryvek zprávy, kterou zachytil Pogxyz Shield (viz výše),</LegalItem>
+          <LegalItem icon="💬">obsah běžných zpráv (počítáme jen souhrnné počty; prefix příkazy se zpracují v paměti),</LegalItem>
           <LegalItem icon="🔑">hesla (přihlášení řeší výhradně Discord),</LegalItem>
           <LegalItem icon="💳">platební údaje (platby zpracovává Ko-fi),</LegalItem>
           <LegalItem icon="📍">IP adresy, otisky zařízení ani polohu v naší databázi.</LegalItem>
@@ -247,7 +203,6 @@ export default async function PrivacyPage() {
         <ul className="space-y-1.5">
           <LegalItem icon="⏳">vstupy do giveawayí se mažou automaticky 14 dní po jejich konci,</LegalItem>
           <LegalItem icon="⏳">statistiky držíme 31 dní, moderační a chybové logy mají pevný strop,</LegalItem>
-          <LegalItem icon="⏳">případy Pogxyz Shield se mažou automaticky po 7–30 dnech (podle nastavení serveru), jejich souhrnné počty po 35 dnech,</LegalItem>
           <LegalItem icon="⏳">po odebrání bota ze serveru se všechna data toho serveru <strong className="text-white">automaticky a nenávratně smažou do 7 dnů</strong> (ochranná lhůta pro případ omylem vyhozeného bota); o okamžitý výmaz můžeš požádat na support serveru.</LegalItem>
         </ul>
       </LegalSection>
@@ -263,8 +218,7 @@ export default async function PrivacyPage() {
         <p>Data nikdy neprodáváme. Zpracovávají je pro nás jen služby nutné k provozu:</p>
         <ul className="space-y-1.5">
           <LegalItem icon="💬">Discord (platforma), 🗄️ Upstash (databáze), ▲ Vercel (hosting webu),</LegalItem>
-          <LegalItem icon="🖥️">PebbleHost (hosting botů), ☁️ Cloudflare (Turnstile), ☕ Ko-fi (platby),</LegalItem>
-          <LegalItem icon="🧠">Anthropic (AI Claude) — jen pro Pogxyz Shield na serverech, které ho zapnuly, a jen pseudonymizovaný text podezřelých zpráv.</LegalItem>
+          <LegalItem icon="🖥️">PebbleHost (hosting botů), ☁️ Cloudflare (Turnstile), ☕ Ko-fi (platby).</LegalItem>
         </ul>
         <p>
           Někteří poskytovatelé sídlí mimo EU (USA). Předávání se opírá o standardní smluvní doložky EU (SCC),
@@ -289,10 +243,8 @@ export default async function PrivacyPage() {
         <p>
           Pro uplatnění kteréhokoli práva nás kontaktuj na{' '}
           <a href={SUPPORT_INVITE} target="_blank" rel="noopener noreferrer" className="text-brand-300 hover:text-brand-200">support serveru</a>{' '}
-          — vyřídíme to bez zbytečného odkladu, nejpozději do 30 dnů. Jediné automatizované rozhodování provádí
-          Pogxyz Shield (jen na serverech, které ho zapnuly) a má omezený dopad — skrytí zprávy nebo dočasné ztlumení,
-          vždy s možností lidského přezkoumání. Neprovádíme profilování pro reklamu ani jiné účely a služba není určena
-          dětem mladším 13 let.
+          — vyřídíme to bez zbytečného odkladu, nejpozději do 30 dnů. Neprovádíme žádné automatizované rozhodování ani
+          profilování a služba není určena dětem mladším 13 let.
         </p>
       </LegalSection>
     </LegalPage>

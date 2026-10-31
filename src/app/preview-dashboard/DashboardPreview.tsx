@@ -8,25 +8,11 @@ import { IconShield, IconTicket, IconSliders, IconSparkles, IconDashboard, IconL
 import { SuggestionsConfig } from '../dashboard/[guildId]/SuggestionsConfig';
 import { InvitesConfig } from '../dashboard/[guildId]/InvitesConfig';
 import { WelcomeCardConfig } from '../dashboard/[guildId]/WelcomeCardConfig';
-import { AiShieldConfig } from '../dashboard/[guildId]/AiShieldConfig';
 
 const previewChannels = [{ id: '10000000000000002', name: 'obecné' }, { id: '10000000000000003', name: 'návrhy' }, { id: '10000000000000004', name: 'tým-návrhy' }];
 const previewRoles = [{ id: '10000000000000001', name: 'Moderátor' }, { id: '10000000000000005', name: 'Zvač' }, { id: '10000000000000006', name: 'Ambasador' }];
 const now = Date.now();
-const shieldPreview = {
-  days: Array.from({ length: 14 }, (_, i) => ({ date: new Date(now - (13 - i) * 86400e3).toISOString().slice(0, 10), total: [0, 2, 1, 0, 3, 1, 0, 4, 2, 1, 0, 2, 5, 1][i] })),
-  totals: { actions: 14, tp: 17, fp: 1, appeals: 2, threat: 3, harassment: 9, scam: 6, self_harm: 1, doxxing: 3 },
-  usedToday: 23,
-  incidents: [
-    { id: 'a1b2c3d4e5f6', source: 'ai' as const, userId: '1', channelId: '2', category: 'threat' as const, severity: 3, confidence: 'high' as const, reasonCs: 'Zpráva obsahuje konkrétní výhrůžku a zmínku o bydlišti.', reasonEn: 'Concrete threat mentioning where the person lives.', action: 'timeout' as const, excerpt: 'vím kde bydlíš, počkej si na mě zítra', createdAt: now - 3600e3, feedback: 'ok' as const, appealed: false },
-    { id: 'b2c3d4e5f6a1', source: 'local' as const, userId: '3', channelId: '2', category: 'scam' as const, severity: 3, confidence: 'high' as const, reasonCs: 'Podvržený odkaz napodobující discord (dlscord-gift.com).', reasonEn: 'Look-alike discord link (dlscord-gift.com).', action: 'timeout' as const, excerpt: 'Free nitro https://dlscord-gift.com/claim @everyone', createdAt: now - 7200e3, feedback: null, appealed: false },
-    { id: 'c3d4e5f6a1b2', source: 'ai' as const, userId: '4', channelId: '2', category: 'self_harm' as const, severity: 3, confidence: 'medium' as const, reasonCs: 'Autor naznačuje, že je v krizi — nabídnuta pomoc.', reasonEn: 'The author signals a crisis — help offered.', action: 'care' as const, excerpt: 'už nechci nic, nemá to smysl', createdAt: now - 86400e3, feedback: null, appealed: false },
-    { id: 'd4e5f6a1b2c3', source: 'ai' as const, userId: '5', channelId: '2', category: 'harassment' as const, severity: 2, confidence: 'high' as const, reasonCs: 'Opakované urážky mířené na konkrétního člena.', reasonEn: 'Repeated insults aimed at a member.', action: 'delete' as const, excerpt: 'ty jsi fakt k ničemu, nikdo tě tu nechce', createdAt: now - 2 * 86400e3, feedback: 'fp' as const, appealed: true },
-  ],
-};
-
 const communityPanels = [
-  { id: 'ai-shield', label: 'Pogxyz Shield', icon: <IconShield width={18} height={18} />, node: <AiShieldConfig guildId="preview" lang="cs" textChannels={previewChannels} roles={previewRoles} overview={shieldPreview} initial={undefined} /> },
   { id: 'navrhy', label: 'Návrhy', icon: <IconLightbulb width={18} height={18} />, node: <SuggestionsConfig guildId="preview" lang="cs" botName="Pogxyz" botAvatar="/pogxyz-logo.png" textChannels={previewChannels} roles={previewRoles} initial={{ enabled: true, channelId: '10000000000000003', reviewChannelId: '10000000000000004', archiveChannelId: null, managerRoleIds: ['10000000000000001'], blockedRoleIds: [], allowAnonymous: false, allowSelfVote: true, createThreads: true, convertMessages: false, dmAuthor: true, lockVotesOnDecision: true, requireReason: true, cooldownMinutes: 10, minLength: 10, maxLength: 1000 }}
     overview={{ total: 47, byStatus: { review: 2, open: 9, considering: 3, approved: 14, denied: 11, implemented: 8 }, items: [
       { n: 47, authorId: '1', authorTag: 'pogfan', anonymous: false, content: 'Přidejte kanál s memy a týdenní soutěž o nejlepší meme.', status: 'open', createdAt: now - 3600e3, reason: null, channelId: null, messageId: null, up: 14, down: 6 },

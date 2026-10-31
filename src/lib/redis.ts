@@ -702,45 +702,7 @@ export type WelcomeCardConfig = {
   subtitle: string;
 };
 
-// Pogxyz Shield (AI moderace) — zrcadlí Main Bot/ai-shield.js.
-export type ShieldCategory = 'threat' | 'harassment' | 'hate' | 'self_harm' | 'sexual' | 'doxxing' | 'scam';
-export type ShieldAction = 'log' | 'delete' | 'timeout' | 'care';
-export type AiShieldConfig = {
-  enabled: boolean;
-  consent: { at: number; by: string } | null;
-  sensitivity: 'relaxed' | 'balanced' | 'strict';
-  categories: Record<ShieldCategory, { enabled: boolean; action: ShieldAction }>;
-  timeoutMinutes: number;
-  alertChannelId: string | null;
-  alertRoleId: string | null;
-  notifyUser: boolean;
-  allowAppeals: boolean;
-  careMode: boolean;
-  deescalation: boolean;
-  exemptRoleIds: string[];
-  exemptChannelIds: string[];
-  retentionDays: 7 | 14 | 30;
-  dailyLimit: number;
-};
-export type ShieldIncident = {
-  id: string;
-  source: 'ai' | 'local';
-  userId: string;
-  channelId: string;
-  category: ShieldCategory | 'spam' | 'none';
-  severity: number;
-  confidence: 'low' | 'medium' | 'high';
-  reasonCs: string;
-  reasonEn: string;
-  action: ShieldAction | 'review' | 'none';
-  excerpt: string;
-  createdAt: number;
-  feedback: 'ok' | 'fp' | null;
-  appealed: boolean;
-};
-
 export type GuildConfig = {
-  aiShield?: AiShieldConfig;
   suggestions?: SuggestionsConfig;
   invites?: InvitesConfig;
   welcomeCard?: WelcomeCardConfig;
@@ -849,50 +811,6 @@ export async function getSuggestionsOverview(guildId: string, limit = 20): Promi
   } catch {
     return { total: 0, items: [], byStatus };
   }
-}
-
-/** Pogxyz Shield: souhrn za 14 dní (jen počty, bez obsahu) + poslední případy (zkrácené úryvky s TTL). */
-export async function getShieldOverview(guildId: string): Promise<{ days: { date: string; total: number }[]; totals: Record<string, number>; usedToday: number; incidents: ShieldIncident[] }> {
-  const empty = { days: [], totals: {}, usedToday: 0, incidents: [] };
-  try {
-    const r = redisClient();
-    const dates = Array.from({ length: 14 }, (_, i) => new Date(Date.now() - (13 - i) * 86_400_000).toISOString().slice(0, 10));
-    const p = r.pipeline();
-    for (const d of dates) p.hgetall(`pogxyz:ai:${guildId}:stats:${d}`);
-    p.get(`pogxyz:ai:${guildId}:calls:${dates[dates.length - 1]}`);
-    p.lrange(`pogxyz:ai:${guildId}:recent`, 0, 19);
-    const res = await p.exec<unknown[]>();
-    const totals: Record<string, number> = {};
-    const CATS = ['threat', 'harassment', 'hate', 'self_harm', 'sexual', 'doxxing', 'scam'];
-    const days = dates.map((date, i) => {
-      const h = (res[i] as Record<string, number | string> | null) ?? {};
-      let total = 0;
-      for (const [k, v] of Object.entries(h)) {
-        totals[k] = (totals[k] ?? 0) + (Number(v) || 0);
-        if (CATS.includes(k)) total += Number(v) || 0;
-      }
-      return { date, total };
-    });
-    const usedToday = Number(res[dates.length]) || 0;
-    const ids = ((res[dates.length + 1] as string[] | null) ?? []).filter((id) => /^[a-f0-9]{12}$/.test(id));
-    const items = ids.length ? await r.mget<(ShieldIncident | null)[]>(...ids.map((id) => `pogxyz:ai:${guildId}:inc:${id}`)) : [];
-    return { days, totals, usedToday, incidents: items.filter((x): x is ShieldIncident => !!x && typeof x === 'object') };
-  } catch {
-    return empty;
-  }
-}
-
-/** Okamžitý výmaz všech případů a statistik Shieldu daného serveru (právo na výmaz). */
-export async function purgeShieldData(guildId: string): Promise<number> {
-  const r = redisClient();
-  let cursor = '0';
-  let removed = 0;
-  do {
-    const [next, keys] = await r.scan(cursor, { match: `pogxyz:ai:${guildId}:*`, count: 200 });
-    if (keys.length) removed += await r.del(...keys);
-    cursor = String(next);
-  } while (cursor !== '0');
-  return removed;
 }
 
 /** Žebříček pozvánek (top N) s rozpadem příchodů/odchodů/falešných/bonusu. */
