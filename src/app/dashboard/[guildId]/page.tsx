@@ -48,7 +48,8 @@ import { MusicSettings } from './MusicSettings';
 import { StaffShiftsSettings } from './StaffShiftsSettings';
 import { GuildShell, type ShellPanel } from './GuildShell';
 import type { TicketsConfig } from '@/lib/redis';
-import { getSuggestionsOverview, getInviteLeaderboard } from '@/lib/redis';
+import { getSuggestionsOverview, getInviteLeaderboard, getShieldOverview } from '@/lib/redis';
+import { AiShieldConfig } from './AiShieldConfig';
 import { getUserProfiles } from '@/lib/discord';
 import { SuggestionsConfig } from './SuggestionsConfig';
 import { InvitesConfig } from './InvitesConfig';
@@ -111,10 +112,11 @@ export default async function GuildPage({ params: paramsPromise }: { params: Pro
     getServerStats(guild.id),
     getBotCommands(lang),
   ]);
-  const [activityStats, suggestionsOverview, inviteBoard] = await Promise.all([
+  const [activityStats, suggestionsOverview, inviteBoard, shieldOverview] = await Promise.all([
     getActivityStats(guild.id),
     getSuggestionsOverview(guild.id),
     getInviteLeaderboard(guild.id),
+    getShieldOverview(guild.id),
   ]);
   const inviteProfiles = await getUserProfiles(inviteBoard.map((r) => r.id));
   const inviteRows = inviteBoard.map((r) => ({ ...r, name: inviteProfiles[r.id]?.name ?? r.id, avatar: inviteProfiles[r.id]?.avatar ?? 'https://cdn.discordapp.com/embed/avatars/0.png' }));
@@ -354,6 +356,23 @@ export default async function GuildPage({ params: paramsPromise }: { params: Pro
       node: (
         <div className="max-w-4xl">
           <AutomodConfig guildId={guild.id} initial={config?.automod} roles={roles} textChannels={textChannels} lang={lang} />
+        </div>
+      ),
+    },
+    {
+      id: 'ai-shield',
+      icon: <IconShield width={17} height={17} />,
+      label: 'Pogxyz Shield',
+      node: (
+        <div className="max-w-6xl">
+          <AiShieldConfig
+            guildId={guild.id}
+            initial={config?.aiShield}
+            textChannels={textChannels.map((c) => ({ id: c.id, name: c.name }))}
+            roles={roles.filter((r) => !r.managed).map((r) => ({ id: r.id, name: r.name }))}
+            lang={lang}
+            overview={shieldOverview}
+          />
         </div>
       ),
     },

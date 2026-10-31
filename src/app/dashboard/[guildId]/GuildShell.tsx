@@ -29,7 +29,7 @@ export type ShellPanel = { id: string; icon: ReactNode; label: string; node: Rea
 
 const PANEL_GROUPS = [
   { id: 'overview', ids: ['prehled', 'statistiky', 'akce'] },
-  { id: 'server-protection', ids: ['overeni', 'automod', 'anti-raid'] },
+  { id: 'server-protection', ids: ['ai-shield', 'automod', 'overeni', 'anti-raid'] },
   { id: 'setup', ids: ['nastaveni', 'uvitani'] },
   { id: 'community', ids: ['navrhy', 'pozvanky', 'tickety', 'youtube', 'leveling', 'voice', 'starboard', 'loa', 'staff-shifts', 'qod-boost'] },
   { id: 'tools', ids: ['navody', 'prikazy', 'embedy'] },
@@ -46,6 +46,7 @@ const PANEL_DESCRIPTIONS: Record<string, { cs: string; en: string }> = {
   uvitani: { cs: 'Přivítej nové členy a nastav jejich první kroky.', en: 'Welcome new members and guide their first steps.' },
   overeni: { cs: 'Ochrana serveru před podezřelými účty.', en: 'Help protect your server from suspicious accounts.' },
   automod: { cs: 'Pravidla, která hlídají chat za tebe.', en: 'Rules that help you keep the chat safe.' },
+  'ai-shield': { cs: 'AI moderace, která rozumí kontextu — výhrůžky, šikana, podvody i lidé v krizi.', en: 'AI moderation that understands context — threats, harassment, scams and people in crisis.' },
   'anti-raid': { cs: 'Detekuj náhlé vlny nových účtů bez plošného lockdownu.', en: 'Detect sudden waves of new accounts without a server-wide lockdown.' },
   tickety: { cs: 'Připrav prostor pro dotazy a podporu členů.', en: 'Set up a place for member questions and support.' },
   navrhy: { cs: 'Nápady od komunity s hlasováním a rozhodnutím týmu.', en: 'Community ideas with voting and team decisions.' },

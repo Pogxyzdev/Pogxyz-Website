@@ -236,5 +236,12 @@
   "Sledování pozvánek uloženo. Bot ho začne používat během pár minut. 📨": "Invite tracking saved. The bot will start using it within a few minutes. 📨",
   "Neplatné nastavení uvítacího obrázku. Odkaz na pozadí musí začínat https://.": "Invalid welcome image settings. The background link must start with https://.",
   "Pro vlastní pozadí vlož odkaz na obrázek (https://…).": "For a custom background, paste an image link (https://…).",
-  "Uvítací obrázek uložen. Uvidíš ho u dalšího nového člena. 🖼️": "Welcome image saved. You will see it with the next new member. 🖼️"
+  "Uvítací obrázek uložen. Uvidíš ho u dalšího nového člena. 🖼️": "Welcome image saved. You will see it with the next new member. 🖼️",
+  "Neplatné nastavení Pogxyz Shield.": "Invalid Pogxyz Shield settings.",
+  "Pro zapnutí potvrď, že rozumíš zpracování podezřelých zpráv pomocí AI.": "To turn it on, confirm that you understand suspicious messages are processed with AI.",
+  "Vyber kanál pro upozornění týmu — bez něj by zásahy nikdo neviděl.": "Choose a team alert channel — without it nobody would see the actions.",
+  "Pogxyz Shield uložen a aktivní. Bot ho začne používat během pár sekund. 🛡️": "Pogxyz Shield saved and active. The bot will start using it in a few seconds. 🛡️",
+  "Nastavení Pogxyz Shield uloženo (ochrana je vypnutá).": "Pogxyz Shield settings saved (protection is off).",
+  "Mazání selhalo (databáze nedostupná).": "Deletion failed (database unavailable).",
+  "Všechny uložené případy a statistiky Pogxyz Shield byly smazány.": "All stored Pogxyz Shield cases and statistics were deleted."
 }
