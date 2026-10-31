@@ -22,6 +22,7 @@ import { DashboardTips } from '@/components/DashboardTips';
 import { DiscordIdentity, type DiscordIdentityData } from '@/components/DiscordIdentity';
 import { IconShield, IconGift, IconMenu, IconX, IconSearch, IconChevronDown, IconPlus, IconArrowLeft, IconLogOut } from '@/components/icons';
 import './guild-shell.css';
+import './dashboard-controls.css';
 
 export type ShellGuild = { id: string; name: string; icon: string | null };
 export type ShellPanel = { id: string; icon: ReactNode; label: string; node: ReactNode };
@@ -30,7 +31,7 @@ const PANEL_GROUPS = [
   { id: 'overview', ids: ['prehled', 'statistiky', 'akce'] },
   { id: 'server-protection', ids: ['overeni', 'automod', 'anti-raid'] },
   { id: 'setup', ids: ['nastaveni', 'uvitani'] },
-  { id: 'community', ids: ['tickety', 'youtube', 'leveling', 'voice', 'starboard', 'loa', 'staff-shifts', 'qod-boost'] },
+  { id: 'community', ids: ['navrhy', 'pozvanky', 'tickety', 'youtube', 'leveling', 'voice', 'starboard', 'loa', 'staff-shifts', 'qod-boost'] },
   { id: 'tools', ids: ['navody', 'prikazy', 'embedy'] },
   { id: 'events', ids: ['e-obecne', 'e-sezony', 'e-eco', 'e-gw', 'e-ach'] },
 ] as const;
@@ -47,6 +48,8 @@ const PANEL_DESCRIPTIONS: Record<string, { cs: string; en: string }> = {
   automod: { cs: 'Pravidla, která hlídají chat za tebe.', en: 'Rules that help you keep the chat safe.' },
   'anti-raid': { cs: 'Detekuj náhlé vlny nových účtů bez plošného lockdownu.', en: 'Detect sudden waves of new accounts without a server-wide lockdown.' },
   tickety: { cs: 'Připrav prostor pro dotazy a podporu členů.', en: 'Set up a place for member questions and support.' },
+  navrhy: { cs: 'Nápady od komunity s hlasováním a rozhodnutím týmu.', en: 'Community ideas with voting and team decisions.' },
+  pozvanky: { cs: 'Kdo koho pozval, žebříček zvačů a odměny za pozvánky.', en: 'Who invited whom, a top inviters board and invite rewards.' },
   leveling: { cs: 'Odměň aktivitu členů a nastav postup úrovněmi.', en: 'Reward active members and configure leveling.' },
   voice: { cs: 'Dočasné hlasové kanály podle potřeb členů.', en: 'Temporary voice rooms that adapt to your members.' },
   starboard: { cs: 'Uchovej oblíbené příspěvky komunity.', en: 'Keep the community’s favorite messages in view.' },

@@ -225,5 +225,16 @@
   "Přístup nenalezen — možná ho mezitím někdo odebral. / Credential not found — it may have been removed meanwhile.": "Credential not found — it may have been removed meanwhile.",
   "Neplatné ID přístupu. / Invalid credential ID.": "Invalid credential ID.",
   "Přístup odebrán. / Credential removed.": "Credential removed.",
-  "Zápis do databáze selhal. / Database write failed.": "Database write failed."
+  "Zápis do databáze selhal. / Database write failed.": "Database write failed.",
+  "Neplatné nastavení návrhů.": "Invalid suggestion settings.",
+  "Vyber kanál pro návrhy, nebo funkci vypni.": "Choose a suggestion channel, or turn the feature off.",
+  "Minimální délka návrhu nemůže být větší než maximální.": "The minimum length cannot be greater than the maximum.",
+  "Kanál pro schvalování musí být jiný než veřejný kanál návrhů.": "The review channel must differ from the public suggestion channel.",
+  "Návrhy uloženy. Členové je mohou posílat příkazem /suggest. 💡": "Suggestions saved. Members can submit them with /suggest. 💡",
+  "Neplatné nastavení pozvánek.": "Invalid invite settings.",
+  "Každá role může být odměnou jen jednou.": "Each role can only be one reward.",
+  "Sledování pozvánek uloženo. Bot ho začne používat během pár minut. 📨": "Invite tracking saved. The bot will start using it within a few minutes. 📨",
+  "Neplatné nastavení uvítacího obrázku. Odkaz na pozadí musí začínat https://.": "Invalid welcome image settings. The background link must start with https://.",
+  "Pro vlastní pozadí vlož odkaz na obrázek (https://…).": "For a custom background, paste an image link (https://…).",
+  "Uvítací obrázek uložen. Uvidíš ho u dalšího nového člena. 🖼️": "Welcome image saved. You will see it with the next new member. 🖼️"
 }

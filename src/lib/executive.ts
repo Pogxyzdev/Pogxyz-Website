@@ -16,4 +16,12 @@ export async function readExecutiveState():Promise<ExecutiveState>{
  if(v?.version!==1||!['normal','maintenance','lockdown','resuming'].includes(v.mode)||typeof v.revision!=='string'||!Number.isFinite(v.updatedAt))throw Error('Invalid control state');
  return v.resumePending===true?{...v,mode:'resuming'}:v;
 }
+// Middleware čte stav při každém požadavku: krátká cache šetří Upstash a při krátkém
+// výpadku Redis drží poslední známý stav, místo aby celý web spadl na 503.
+const FRESH_MS=5_000,STALE_MS=120_000;let cachedState:{state:ExecutiveState;at:number}|null=null;
+export async function readExecutiveStateCached():Promise<ExecutiveState>{
+ const now=Date.now();if(cachedState&&now-cachedState.at<FRESH_MS)return cachedState.state;
+ try{const state=await readExecutiveState();cachedState={state,at:now};return state;}
+ catch(e){if(cachedState&&now-cachedState.at<STALE_MS)return cachedState.state;throw e;}
+}
 export async function assertWebOperational(){const s=await readExecutiveState();if(s.mode!=='normal')throw Error('Pogxyz is temporarily locked.');}

@@ -13,6 +13,8 @@ import { Footer } from '@/components/Footer';
 import { getBotInfo, getBotCommands } from '@/lib/discord';
 import { getLocale } from '@/lib/i18n-server';
 import './landing-v11.css';
+import './halloween-greeting.css';
+import { HalloweenGreeting } from '@/components/HalloweenGreeting';
 
 // Kvůli cookie s jazykem se stránka renderuje dynamicky.
 export const dynamic = 'force-dynamic';
@@ -29,6 +31,7 @@ export default async function HomePage() {
       <main className="pog-landing">
         <div className="maintenance-placement-host container-page"><MaintenanceBanner /></div>
         <Hero botAvatar={bot?.avatar ?? null} commandCount={commands.length} lang={lang} />
+        <HalloweenGreeting lang={lang} />
 
         <Features lang={lang} />
         <TicketShowcase lang={lang} />

@@ -579,6 +579,7 @@ export type AntiRaidConfig = {
 };
 
 export type LevelRoleReward = { level: number; roleId: string };
+export type LevelXpBoostRole = { roleId: string; multiplier: number };
 export type LevelingConfig = {
   enabled: boolean;
   xpPerMessage: number;
@@ -587,6 +588,7 @@ export type LevelingConfig = {
   levelUpMessage: string;
   levelUpChannelId: string | null;
   roleRewards: LevelRoleReward[];
+  xpBoostRoles?: LevelXpBoostRole[];
   ignoredChannels: string[];
   noXpRoles: string[];
 };
@@ -644,7 +646,66 @@ export type StaffShiftsConfig = {
   announcementChannelId: string | null;
 };
 
+// Návrhy (suggestions) — zrcadlí Main Bot/suggestions.js.
+export type SuggestionsConfig = {
+  enabled: boolean;
+  channelId: string | null;
+  reviewChannelId: string | null;
+  archiveChannelId: string | null;
+  managerRoleIds: string[];
+  blockedRoleIds: string[];
+  allowAnonymous: boolean;
+  allowSelfVote: boolean;
+  createThreads: boolean;
+  convertMessages: boolean;
+  dmAuthor: boolean;
+  lockVotesOnDecision: boolean;
+  requireReason: boolean;
+  cooldownMinutes: number;
+  minLength: number;
+  maxLength: number;
+};
+export type SuggestionStatus = 'review' | 'open' | 'considering' | 'approved' | 'denied' | 'implemented';
+export type SuggestionItem = {
+  n: number;
+  authorId: string;
+  authorTag: string | null;
+  anonymous: boolean;
+  content: string;
+  status: SuggestionStatus;
+  createdAt: number;
+  reason: string | null;
+  channelId: string | null;
+  messageId: string | null;
+  up: number;
+  down: number;
+};
+
+// Sledování pozvánek — zrcadlí Main Bot/invite-tracker.js.
+export type InvitesConfig = {
+  enabled: boolean;
+  logChannelId: string | null;
+  fakeAccountDays: number;
+  countLeaves: boolean;
+  rewards: { invites: number; roleId: string }[];
+};
+
+// Uvítací obrázek — zrcadlí Main Bot/welcome-card.js.
+export type WelcomeCardTheme = 'aurora' | 'midnight' | 'sunset' | 'forest' | 'halloween' | 'custom';
+export type WelcomeCardConfig = {
+  enabled: boolean;
+  theme: WelcomeCardTheme;
+  backgroundUrl: string | null;
+  accentColor: string | null;
+  overline: string;
+  title: string;
+  subtitle: string;
+};
+
 export type GuildConfig = {
+  suggestions?: SuggestionsConfig;
+  invites?: InvitesConfig;
+  welcomeCard?: WelcomeCardConfig;
   verification?: import('./verification').VerificationConfig;
   loa?: import('./loa').LoaConfig;
   id: string;
@@ -721,6 +782,51 @@ export async function getGuildConfig(id: string): Promise<GuildConfig | null> {
     return (await redisClient().get<GuildConfig>(K.guild(id))) ?? null;
   } catch {
     return null;
+  }
+}
+
+/** Posledních N návrhů s počty hlasů + souhrn stavů (pro dashboard). */
+export async function getSuggestionsOverview(guildId: string, limit = 20): Promise<{ total: number; items: SuggestionItem[]; byStatus: Record<SuggestionStatus, number> }> {
+  const byStatus: Record<SuggestionStatus, number> = { review: 0, open: 0, considering: 0, approved: 0, denied: 0, implemented: 0 };
+  try {
+    const r = redisClient();
+    const total = Number(await r.get<number>(`pogxyz:sugg:${guildId}:seq`)) || 0;
+    if (!total) return { total: 0, items: [], byStatus };
+    const ids = Array.from({ length: Math.min(limit, total) }, (_, i) => total - i);
+    const p = r.pipeline();
+    for (const n of ids) {
+      p.get(`pogxyz:sugg:${guildId}:${n}`);
+      p.scard(`pogxyz:sugg:${guildId}:${n}:up`);
+      p.scard(`pogxyz:sugg:${guildId}:${n}:down`);
+    }
+    const res = await p.exec<unknown[]>();
+    const items: SuggestionItem[] = [];
+    ids.forEach((_, i) => {
+      const raw = res[i * 3] as Omit<SuggestionItem, 'up' | 'down'> | null;
+      if (!raw || typeof raw !== 'object') return;
+      items.push({ ...raw, up: Number(res[i * 3 + 1]) || 0, down: Number(res[i * 3 + 2]) || 0 });
+    });
+    for (const item of items) if (item.status in byStatus) byStatus[item.status] += 1;
+    return { total, items, byStatus };
+  } catch {
+    return { total: 0, items: [], byStatus };
+  }
+}
+
+/** Žebříček pozvánek (top N) s rozpadem příchodů/odchodů/falešných/bonusu. */
+export async function getInviteLeaderboard(guildId: string, limit = 10): Promise<{ id: string; total: number; joins: number; left: number; fake: number; bonus: number }[]> {
+  try {
+    const r = redisClient();
+    const raw = await r.zrange<(string | number)[]>(`pogxyz:inv:${guildId}:top`, 0, limit - 1, { rev: true, withScores: true });
+    const rows: { id: string; total: number }[] = [];
+    for (let i = 0; i < raw.length; i += 2) rows.push({ id: String(raw[i]), total: Number(raw[i + 1]) || 0 });
+    if (!rows.length) return [];
+    const fields = rows.flatMap(({ id }) => [`${id}:j`, `${id}:l`, `${id}:f`, `${id}:b`]);
+    const stats = (await r.hmget<Record<string, number | null>>(`pogxyz:inv:${guildId}:stats`, ...fields)) ?? {};
+    const num = (key: string) => Number(stats[key] ?? 0) || 0;
+    return rows.map(({ id, total }) => ({ id, total, joins: num(`${id}:j`), left: num(`${id}:l`), fake: num(`${id}:f`), bonus: num(`${id}:b`) }));
+  } catch {
+    return [];
   }
 }
 

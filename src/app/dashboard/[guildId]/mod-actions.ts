@@ -65,8 +65,17 @@ const levelingSchema = z.object({
   levelUpMessage: z.string().max(1000),
   levelUpChannelId: z.union([z.literal(''), z.null(), snowflake]).transform((v) => v || null),
   roleRewards: z.array(z.object({ level: z.number().int().min(1).max(1000), roleId: snowflake })).max(30),
+  xpBoostRoles: z.array(z.object({
+    roleId: snowflake,
+    multiplier: z.number().min(1).max(10),
+  })).max(30).optional().default([]),
   ignoredChannels: idList,
   noXpRoles: idList,
+}).superRefine((config, ctx) => {
+  const roleIds = config.xpBoostRoles.map(({ roleId }) => roleId);
+  if (new Set(roleIds).size !== roleIds.length) {
+    ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['xpBoostRoles'], message: 'Každá booster role může být nastavena jen jednou.' });
+  }
 });
 
 async function guard(guildId: string): Promise<FeatureResult | null> {
@@ -218,6 +227,19 @@ export async function saveLeveling(guildId: string, raw: unknown): Promise<Featu
   if (denied) return denied;
   const parsed = levelingSchema.safeParse(raw);
   if (!parsed.success) return { ok: false, message: parsed.error.issues[0]?.message ?? 'Neplatná konfigurace levelingu.' };
+  const resourceError = await validateGuildResources(
+    guildId,
+    [
+      { id: parsed.data.levelUpChannelId, types: [0, 5] },
+      ...parsed.data.ignoredChannels.map(id => ({ id, types: [0, 5] })),
+    ],
+    [
+      ...parsed.data.roleRewards.map(({ roleId }) => roleId),
+      ...parsed.data.xpBoostRoles.map(({ roleId }) => roleId),
+      ...parsed.data.noXpRoles,
+    ],
+  );
+  if (resourceError) return { ok: false, message: resourceError };
   try {
     await saveGuildConfig(guildId, { leveling: parsed.data as LevelingConfig });
   } catch {
