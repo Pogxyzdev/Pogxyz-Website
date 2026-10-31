@@ -142,3 +142,26 @@ export async function getGuildRoles(guildId: string): Promise<SimpleRole[]> {
     .filter((r) => r.name !== '@everyone')
     .sort((a, b) => b.position - a.position);
 }
+
+// Jména a avatary pro žebříčky (bot token). Krátká cache, ať se Discord neptáme při každém načtení.
+const userProfileCache = new Map<string, { at: number; data: { id: string; name: string; avatar: string } }>();
+export async function getUserProfiles(ids: string[]): Promise<Record<string, { id: string; name: string; avatar: string }>> {
+  const headers = botHeaders();
+  const out: Record<string, { id: string; name: string; avatar: string }> = {};
+  const fallback = (id: string) => ({ id, name: `…${id.slice(-4)}`, avatar: `https://cdn.discordapp.com/embed/avatars/${Number(BigInt(id) >> 22n) % 6}.png` });
+  await Promise.all(ids.filter((id) => /^\d{17,20}$/.test(id)).slice(0, 25).map(async (id) => {
+    const cached = userProfileCache.get(id);
+    if (cached && Date.now() - cached.at < 600_000) { out[id] = cached.data; return; }
+    if (!headers) { out[id] = fallback(id); return; }
+    try {
+      const res = await fetch(`${API}/users/${id}`, { headers, cache: 'no-store', signal: AbortSignal.timeout(6000) });
+      if (!res.ok) { out[id] = fallback(id); return; }
+      const u = await res.json();
+      const data = { id, name: u.global_name || u.username || fallback(id).name, avatar: u.avatar ? `https://cdn.discordapp.com/avatars/${id}/${u.avatar}.png?size=64` : fallback(id).avatar };
+      if (userProfileCache.size > 2000) userProfileCache.clear();
+      userProfileCache.set(id, { at: Date.now(), data });
+      out[id] = data;
+    } catch { out[id] = fallback(id); }
+  }));
+  return out;
+}

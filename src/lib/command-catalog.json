@@ -59,5 +59,8 @@
   "unlock": "🔓 Unlocks a channel.",
   "botinfo": "🤖 Info about the bot.",
   "invite": "📨 Invite links for the bot, web and support.",
-  "update": "📢 Publish an announcement — PogXyz staff only."
+  "update": "📢 Publish an announcement — PogXyz staff only.",
+  "suggest": "Submit a suggestion to improve the server.",
+  "suggestion": "Manage suggestions (server team).",
+  "invites": "Invites — stats, leaderboard and management."
 }

@@ -48,6 +48,12 @@ import { MusicSettings } from './MusicSettings';
 import { StaffShiftsSettings } from './StaffShiftsSettings';
 import { GuildShell, type ShellPanel } from './GuildShell';
 import type { TicketsConfig } from '@/lib/redis';
+import { getSuggestionsOverview, getInviteLeaderboard } from '@/lib/redis';
+import { getUserProfiles } from '@/lib/discord';
+import { SuggestionsConfig } from './SuggestionsConfig';
+import { InvitesConfig } from './InvitesConfig';
+import { WelcomeCardConfig } from './WelcomeCardConfig';
+import { IconLightbulb, IconMail } from '@/components/icons';
 
 export const metadata: Metadata = { title: 'Dashboard — Pogxyz' };
 export const dynamic = 'force-dynamic';
@@ -105,7 +111,13 @@ export default async function GuildPage({ params: paramsPromise }: { params: Pro
     getServerStats(guild.id),
     getBotCommands(lang),
   ]);
-  const activityStats = await getActivityStats(guild.id);
+  const [activityStats, suggestionsOverview, inviteBoard] = await Promise.all([
+    getActivityStats(guild.id),
+    getSuggestionsOverview(guild.id),
+    getInviteLeaderboard(guild.id),
+  ]);
+  const inviteProfiles = await getUserProfiles(inviteBoard.map((r) => r.id));
+  const inviteRows = inviteBoard.map((r) => ({ ...r, name: inviteProfiles[r.id]?.name ?? r.id, avatar: inviteProfiles[r.id]?.avatar ?? 'https://cdn.discordapp.com/embed/avatars/0.png' }));
   const youtubeHealth = await getYouTubeHealth(guild.id, config?.youtube);
   // Bot je „online", když heartbeat dorazil za posledních 90 s.
   const botOnline = !!botStatus && Date.now() - botStatus.ts < 90_000 && !botStatus.maintenance;
@@ -430,8 +442,45 @@ export default async function GuildPage({ params: paramsPromise }: { params: Pro
       icon: <IconUserPlus width={17} height={17} />,
       label: t.welcomeTab,
       node: (
-        <div className="max-w-4xl">
+        <div className="max-w-5xl space-y-6">
           <SettingsForm {...formProps} mode="welcome" />
+          <WelcomeCardConfig guildId={guild.id} initial={config?.welcomeCard} lang={lang} guildName={guild.name} />
+        </div>
+      ),
+    },
+    {
+      id: 'navrhy',
+      icon: <IconLightbulb width={17} height={17} />,
+      label: lang === 'cs' ? 'Návrhy' : 'Suggestions',
+      node: (
+        <div className="max-w-6xl">
+          <SuggestionsConfig
+            guildId={guild.id}
+            initial={config?.suggestions}
+            textChannels={textChannels.map((c) => ({ id: c.id, name: c.name }))}
+            roles={roles.map((r) => ({ id: r.id, name: r.name }))}
+            lang={lang}
+            overview={suggestionsOverview}
+            botName={bot?.username ?? 'Pogxyz'}
+            botAvatar={bot?.avatar ?? null}
+          />
+        </div>
+      ),
+    },
+    {
+      id: 'pozvanky',
+      icon: <IconMail width={17} height={17} />,
+      label: lang === 'cs' ? 'Pozvánky' : 'Invites',
+      node: (
+        <div className="max-w-6xl">
+          <InvitesConfig
+            guildId={guild.id}
+            initial={config?.invites}
+            textChannels={textChannels.map((c) => ({ id: c.id, name: c.name }))}
+            roles={roles.filter((r) => !r.managed).map((r) => ({ id: r.id, name: r.name }))}
+            lang={lang}
+            leaderboard={inviteRows}
+          />
         </div>
       ),
     },
