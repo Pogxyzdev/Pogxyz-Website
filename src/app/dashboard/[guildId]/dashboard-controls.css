@@ -100,7 +100,7 @@ html[data-theme="light"] .pog-dashboard[data-surface] {
 .pog-dashboard[data-surface] .btn-sm { min-height: 32px; padding: 0 11px; font-size: 13px; border-radius: 8px; }
 
 /* ---------- Pole, selecty, textarea ---------- */
-.pog-dashboard[data-surface] .dashboard-panel :is(.input-base, select:not([class*="sr-only"]), textarea) {
+.pog-dashboard[data-surface] :is(.dashboard-panel, .staff-content) :is(.input-base, select:not([class*="sr-only"]), textarea) {
   min-height: var(--ctl-h);
   border-radius: var(--ctl-radius);
   border: 1px solid var(--ctl-line-strong);
@@ -110,18 +110,18 @@ html[data-theme="light"] .pog-dashboard[data-surface] {
   box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.18);
   transition: border-color 150ms var(--ctl-ease), box-shadow 150ms var(--ctl-ease), background-color 150ms;
 }
-.pog-dashboard[data-surface] .dashboard-panel textarea { padding: 10px 12px; line-height: 1.55; }
-.pog-dashboard[data-surface] .dashboard-panel :is(.input-base, select, textarea)::placeholder { color: var(--ctl-subtle); }
+.pog-dashboard[data-surface] :is(.dashboard-panel, .staff-content) textarea { padding: 10px 12px; line-height: 1.55; }
+.pog-dashboard[data-surface] :is(.dashboard-panel, .staff-content) :is(.input-base, select, textarea)::placeholder { color: var(--ctl-subtle); }
 @media (hover: hover) and (pointer: fine) {
-  .pog-dashboard[data-surface] .dashboard-panel :is(.input-base, select, textarea):hover:not(:focus) { border-color: color-mix(in srgb, var(--ctl-line-strong) 50%, var(--ctl-accent-line) 50%); }
+  .pog-dashboard[data-surface] :is(.dashboard-panel, .staff-content) :is(.input-base, select, textarea):hover:not(:focus) { border-color: color-mix(in srgb, var(--ctl-line-strong) 50%, var(--ctl-accent-line) 50%); }
 }
-.pog-dashboard[data-surface] .dashboard-panel :is(.input-base, select, textarea):focus,
-.pog-dashboard[data-surface] .dashboard-panel :is(.input-base, select, textarea):focus-visible {
+.pog-dashboard[data-surface] :is(.dashboard-panel, .staff-content) :is(.input-base, select, textarea):focus,
+.pog-dashboard[data-surface] :is(.dashboard-panel, .staff-content) :is(.input-base, select, textarea):focus-visible {
   outline: none;
   border-color: var(--ctl-accent);
   box-shadow: 0 0 0 3px var(--ctl-accent-ring);
 }
-.pog-dashboard[data-surface] .dashboard-panel select {
+.pog-dashboard[data-surface] :is(.dashboard-panel, .staff-content) select {
   appearance: none;
   -webkit-appearance: none;
   padding: 0 36px 0 12px;
@@ -130,10 +130,10 @@ html[data-theme="light"] .pog-dashboard[data-surface] {
   background-position: right 12px center;
   cursor: pointer;
 }
-.pog-dashboard[data-surface] .dashboard-panel input[type="number"]::-webkit-inner-spin-button,
-.pog-dashboard[data-surface] .dashboard-panel input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
-.pog-dashboard[data-surface] .dashboard-panel input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
-.pog-dashboard[data-surface] .dashboard-panel input[type="color"] { padding: 3px; width: 44px; cursor: pointer; }
+.pog-dashboard[data-surface] :is(.dashboard-panel, .staff-content) input[type="number"]::-webkit-inner-spin-button,
+.pog-dashboard[data-surface] :is(.dashboard-panel, .staff-content) input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.pog-dashboard[data-surface] :is(.dashboard-panel, .staff-content) input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+.pog-dashboard[data-surface] :is(.dashboard-panel, .staff-content) input[type="color"] { padding: 3px; width: 44px; cursor: pointer; }
 
 /* ---------- Přepínač ---------- */
 .pog-dashboard[data-surface] .pog-switch {
@@ -337,7 +337,7 @@ html[data-theme="light"] .pog-dashboard[data-surface] {
 .pog-dashboard[data-surface] .pog-pill[data-on="true"] .pog-pill-dot { background: var(--ctl-success); box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.18); }
 
 /* Karty uvnitř panelů — jednotný rádius a povrch */
-.pog-dashboard[data-surface] .dashboard-panel :is(.card, .card-toned) { border-radius: var(--ctl-radius-lg); border-color: var(--ctl-line); }
+.pog-dashboard[data-surface] :is(.dashboard-panel, .staff-content) :is(.card, .card-toned) { border-radius: var(--ctl-radius-lg); border-color: var(--ctl-line); }
 
 /* Ukládací lišta */
 .pog-dashboard[data-surface] .settings-savebar {
@@ -361,6 +361,112 @@ html[data-theme="light"] .pog-dashboard[data-surface] {
 
 @media (prefers-reduced-motion: reduce) {
   .pog-dashboard[data-surface] :is(.btn-primary, .btn-accent, .btn-ghost, .btn-danger, .pog-switch, .pog-segmented button, .pog-rule) { transition: none; }
+}
+
+/* =====================================================================
+   Průvodce nastavením (přehled serveru)
+   ===================================================================== */
+.pog-dashboard[data-surface] .setup-progress { padding: 20px; }
+.pog-dashboard[data-surface] .setup-progress-head { display: flex; align-items: center; gap: 20px; }
+.pog-dashboard[data-surface] .setup-ring { position: relative; display: grid; place-items: center; flex: none; width: 84px; height: 84px; }
+.pog-dashboard[data-surface] .setup-ring svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+.pog-dashboard[data-surface] .setup-ring-track { fill: none; stroke: var(--ctl-line-strong); stroke-width: 7; }
+.pog-dashboard[data-surface] .setup-ring-value { fill: none; stroke: var(--ctl-accent); stroke-width: 7; stroke-linecap: round; transition: stroke-dashoffset 700ms var(--ctl-ease); }
+.pog-dashboard[data-surface] .setup-ring strong { color: var(--ctl-text); font-size: 21px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.pog-dashboard[data-surface] .setup-ring small { font-size: 12px; color: var(--ctl-muted); }
+.pog-dashboard[data-surface] .setup-progress-head h2 { color: var(--ctl-text); font-size: 18px; font-weight: 720; letter-spacing: -0.01em; }
+.pog-dashboard[data-surface] .setup-progress-head p { margin-top: 4px; color: var(--ctl-muted); font-size: 13.5px; }
+.pog-dashboard[data-surface] .setup-next { margin-top: 12px; }
+.pog-dashboard[data-surface] .setup-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 18px; }
+.pog-dashboard[data-surface] .setup-steps a { display: flex; align-items: flex-start; gap: 10px; height: 100%; padding: 11px 12px; border: 1px solid var(--ctl-line); border-radius: 12px; background: var(--ctl-surface-raised); transition: border-color 160ms, background-color 160ms; }
+.pog-dashboard[data-surface] .setup-steps a:hover { border-color: var(--ctl-accent-line); }
+.pog-dashboard[data-surface] .setup-steps strong { display: block; color: var(--ctl-text); font-size: 13.5px; }
+.pog-dashboard[data-surface] .setup-steps small { display: block; margin-top: 2px; color: var(--ctl-muted); font-size: 12px; line-height: 1.45; }
+.pog-dashboard[data-surface] .setup-check { display: grid; place-items: center; flex: none; width: 20px; height: 20px; margin-top: 1px; border-radius: 999px; border: 1.5px dashed var(--ctl-line-strong); color: #fff; }
+.pog-dashboard[data-surface] .setup-steps li[data-done="true"] .setup-check { border: 0; background: var(--ctl-success); }
+.pog-dashboard[data-surface] .setup-steps li[data-done="true"] strong { color: var(--ctl-muted); text-decoration: line-through; text-decoration-color: var(--ctl-line-strong); }
+@media (max-width: 1100px) { .pog-dashboard[data-surface] .setup-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  .pog-dashboard[data-surface] .setup-progress-head { align-items: flex-start; }
+  .pog-dashboard[data-surface] .setup-ring { width: 68px; height: 68px; }
+  .pog-dashboard[data-surface] .setup-steps { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* =====================================================================
+   Boční panel — značka se stavem bota, hledání nahoře, stav modulů,
+   sbalitelné skupiny a karta uživatele
+   ===================================================================== */
+.pog-dashboard[data-surface] .guild-sidebar { display: flex; background: var(--ctl-surface); border-right-color: var(--ctl-line); }
+.pog-dashboard[data-surface] .guild-sidebar-brand-mark { position: relative; flex: none; }
+.pog-dashboard[data-surface] .guild-sidebar-bot-dot { position: absolute; right: -2px; bottom: -2px; width: 12px; height: 12px; border-radius: 999px; border: 2.5px solid var(--ctl-surface); background: var(--ctl-danger); }
+.pog-dashboard[data-surface] .guild-sidebar-bot-dot[data-online="true"] { background: var(--ctl-success); }
+.pog-dashboard[data-surface] .guild-sidebar-server { display: grid; gap: 8px; margin-top: 14px; padding-bottom: 14px; border-bottom-color: var(--ctl-line); }
+.pog-dashboard[data-surface] .guild-sidebar-label { margin: 0 4px 0; color: var(--ctl-subtle); font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.pog-dashboard[data-surface] .guild-switcher-trigger { min-height: 58px; border-color: var(--ctl-line-strong); background: var(--ctl-surface-raised); border-radius: 12px; }
+.pog-dashboard[data-surface] .guild-switcher-trigger:hover, .pog-dashboard[data-surface] .guild-switcher-trigger[aria-expanded="true"] { border-color: var(--ctl-accent-line); background: var(--ctl-field-hover); }
+.pog-dashboard[data-surface] .guild-search-button { min-height: 36px; border: 1px solid var(--ctl-line); border-radius: 10px; background: var(--ctl-field); color: var(--ctl-subtle); font-size: 13px; font-weight: 500; }
+.pog-dashboard[data-surface] .guild-search-button:hover { border-color: var(--ctl-line-strong); color: var(--ctl-text); background: var(--ctl-field-hover); }
+.pog-dashboard[data-surface] .guild-search-button kbd { border-color: var(--ctl-line-strong); color: var(--ctl-subtle); background: var(--ctl-surface); }
+
+.pog-dashboard[data-surface] .module-nav-group-block + .module-nav-group-block { margin-top: 4px; }
+.pog-dashboard[data-surface] .module-nav-group-toggle { display: flex; align-items: center; gap: 6px; width: calc(100% - 8px); margin: 12px 4px 4px; padding: 4px 6px; border-radius: 6px; color: var(--ctl-subtle); text-align: left; cursor: pointer; transition: color 140ms, background-color 140ms; }
+.pog-dashboard[data-surface] .module-nav-group-toggle:hover { color: var(--ctl-text); background: color-mix(in srgb, var(--ctl-field) 70%, transparent); }
+.pog-dashboard[data-surface] .module-nav-group-toggle > span:first-child { flex: 1; }
+.pog-dashboard[data-surface] .module-nav-group-count { min-width: 18px; padding: 0 5px; border-radius: 999px; background: rgba(52, 211, 153, 0.12); color: var(--ctl-success); font-size: 10px; font-weight: 800; letter-spacing: 0; text-align: center; }
+.pog-dashboard[data-surface] .module-nav-group-chevron { transition: transform 180ms var(--ctl-ease); }
+.pog-dashboard[data-surface] .module-nav-group-block[data-open="false"] .module-nav-group-chevron { transform: rotate(-90deg); }
+.pog-dashboard[data-surface] .module-nav-item button.module-nav-button { min-height: 38px; padding: 7px 10px; color: var(--ctl-muted); font-size: 13.5px; font-weight: 550; }
+.pog-dashboard[data-surface] .module-nav-item button.module-nav-button:hover { border-color: transparent; background: color-mix(in srgb, var(--ctl-field) 80%, transparent); color: var(--ctl-text); }
+.pog-dashboard[data-surface] .module-nav-item button.module-nav-button[aria-current="page"] { border-color: transparent; color: var(--ctl-text); font-weight: 650; }
+.pog-dashboard[data-surface] .module-nav-item .active-module-indicator { border-radius: 9px; background: var(--ctl-accent-soft); box-shadow: inset 0 0 0 1px var(--ctl-accent-line), inset 3px 0 0 var(--ctl-accent); }
+.pog-dashboard[data-surface] .module-nav-icon { color: var(--ctl-subtle); }
+.pog-dashboard[data-surface] .module-nav-item button[aria-current="page"] .module-nav-icon { color: var(--ctl-accent); }
+.pog-dashboard[data-surface] .module-nav-label { flex: 1; }
+.pog-dashboard[data-surface] .module-nav-status { flex: none; width: 7px; height: 7px; border-radius: 999px; background: color-mix(in srgb, var(--ctl-subtle) 55%, transparent); }
+.pog-dashboard[data-surface] .module-nav-status[data-on="true"] { background: var(--ctl-success); box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.15); }
+
+.pog-dashboard[data-surface] .guild-sidebar-footer { gap: 10px; padding-top: 12px; border-top-color: var(--ctl-line); }
+.pog-dashboard[data-surface] .guild-sidebar-preferences { margin: 0; }
+.pog-dashboard[data-surface] .guild-sidebar-back-icon { display: grid; place-items: center; width: 36px; height: 36px; margin-left: auto; border-radius: 9px; border: 1px solid var(--ctl-line-strong); color: var(--ctl-muted); transition: color 140ms, border-color 140ms; }
+.pog-dashboard[data-surface] .guild-sidebar-back-icon:hover { color: var(--ctl-text); border-color: var(--ctl-accent-line); }
+.pog-dashboard[data-surface] .guild-sidebar-user { display: flex; align-items: center; gap: 10px; padding: 8px; border: 1px solid var(--ctl-line); border-radius: 12px; background: var(--ctl-surface-raised); }
+.pog-dashboard[data-surface] .guild-sidebar-user img, .pog-dashboard[data-surface] .guild-sidebar-user-fallback { flex: none; width: 34px; height: 34px; border-radius: 999px; }
+.pog-dashboard[data-surface] .guild-sidebar-user-fallback { display: grid; place-items: center; background: var(--ctl-accent-soft); color: var(--ctl-accent); font-weight: 800; }
+.pog-dashboard[data-surface] .guild-sidebar-user strong { display: block; overflow: hidden; color: var(--ctl-text); font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+.pog-dashboard[data-surface] .guild-sidebar-user small { display: block; color: var(--ctl-subtle); font-size: 11.5px; }
+.pog-dashboard[data-surface] .guild-sidebar-signout-icon { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 8px; color: var(--ctl-muted); transition: color 140ms, background-color 140ms; }
+.pog-dashboard[data-surface] .guild-sidebar-signout-icon:hover { background: rgba(248, 113, 113, 0.12); color: var(--ctl-danger); }
+
+/* =====================================================================
+   Tipy — jen kočka vykukující z rohu a bublina bez rámečku
+   ===================================================================== */
+.cat-tip { position: fixed; right: 28px; bottom: 0; z-index: 45; display: flex; flex-direction: column; align-items: flex-end; width: min(300px, calc(100vw - 32px)); pointer-events: none; }
+.cat-tip-bubble {
+  position: relative;
+  margin: 0 46px 10px 0;
+  padding: 11px 15px;
+  border: 0;
+  border-radius: 18px 18px 6px 18px;
+  background: color-mix(in srgb, var(--ctl-surface-raised, #1b1722) 94%, transparent);
+  color: var(--ctl-text, #ece8f2);
+  font-size: 13.5px;
+  line-height: 1.55;
+  text-align: left;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(10px);
+  pointer-events: auto;
+  cursor: pointer;
+}
+.cat-tip-bubble::after { content: ""; position: absolute; right: 18px; bottom: -7px; width: 14px; height: 14px; border-radius: 0 0 4px 0; background: inherit; transform: rotate(45deg); }
+.cat-tip-mute { position: absolute; right: 10px; bottom: 96px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 999px; background: rgba(0, 0, 0, 0.45); color: #fff; font-size: 14px; line-height: 1; opacity: 0; pointer-events: auto; transition: opacity 150ms; }
+.cat-tip:hover .cat-tip-mute, .cat-tip-mute:focus-visible { opacity: 1; }
+.cat-tip-cat { width: 128px; height: 82px; padding: 0; background: none; border: 0; pointer-events: auto; cursor: pointer; filter: drop-shadow(0 -6px 18px rgba(0, 0, 0, 0.35)); }
+html[data-theme="light"] .cat-tip-bubble { background: rgba(255, 255, 255, 0.96); color: #2d2238; box-shadow: 0 10px 30px rgba(60, 30, 90, 0.18); }
+@media (max-width: 640px) {
+  .cat-tip { right: 12px; }
+  .cat-tip-cat { width: 100px; height: 64px; }
+  .cat-tip-bubble { margin-right: 30px; font-size: 13px; }
+  .cat-tip-mute { bottom: 78px; opacity: 1; }
 }
 
 /* =====================================================================

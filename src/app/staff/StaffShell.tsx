@@ -1,76 +1,197 @@
 'use client';
 
-import { useState, type ReactNode } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { IconDashboard, IconFileText, IconShieldCheck } from '@/components/icons';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
+import { signOut } from 'next-auth/react';
+import { IconDashboard, IconFileText, IconShieldCheck, IconCpu, IconBook, IconLogOut, IconArrowLeft, IconExternal } from '@/components/icons';
+import { LangSwitch } from '@/components/LangSwitch';
+import { ThemeToggle } from '@/components/ThemeToggle';
+import { LocalClock } from '@/components/LocalClock';
+import { EASE } from '@/lib/motion';
 import type { Locale } from '@/lib/i18n';
+import type { BotStatus } from '@/lib/redis';
+import { StaffHome, type StaffHomeData, type TelemetrySample } from './StaffHome';
+import '../dashboard/[guildId]/dashboard-controls.css';
+import './staff-console.css';
 
-const T = {
-  cs: { overview: 'Přehled', apps: 'Nábory', appsBadge: (n: number) => `${n}` },
-  en: { overview: 'Overview', apps: 'Applications', appsBadge: (n: number) => `${n}` },
-} as const;
+export type StaffTab = 'home' | 'ops' | 'apps' | 'maintenance' | 'gate' | 'journal';
+export type StaffRole = 'head' | 'senior' | 'staff';
 
-/** Boční panel staff sekce — přepíná Přehled / Nábory (Applications). */
+const ROLE_LABEL: Record<StaffRole, { cs: string; en: string }> = {
+  head: { cs: 'Head admin', en: 'Head admin' },
+  senior: { cs: 'Senior staff', en: 'Senior staff' },
+  staff: { cs: 'Staff', en: 'Staff' },
+};
+
+const HEADINGS: Record<StaffTab, { cs: [string, string]; en: [string, string] }> = {
+  home: { cs: ['Velín', 'Co se právě děje a co potřebuje tvoji pozornost.'], en: ['Control room', 'What is happening right now and what needs your attention.'] },
+  ops: { cs: ['Provoz bota', 'Stav služeb, ovládání, servery, chyby a globální nastavení.'], en: ['Bot operations', 'Service health, controls, servers, errors and global settings.'] },
+  maintenance: { cs: ['Údržba', 'Provozní oznámení pro návštěvníky a správce serverů.'], en: ['Maintenance', 'Service announcements for visitors and server managers.'] },
+  gate: { cs: ['Vrátný testovacího serveru', 'Generování přístupů pro ověřování nových členů.'], en: ['Test server gatekeeper', 'Issuing credentials for verifying new members.'] },
+  apps: { cs: ['Nábory', 'Formuláře, přihlášky a rozhodování týmu.'], en: ['Applications', 'Forms, submissions and team decisions.'] },
+  journal: { cs: ['Provozní deník', 'Předání směny, provozní poznámky a historie zásahů.'], en: ['Operations journal', 'Shift handovers, operational notes and action history.'] },
+};
+
+export function botState(status: BotStatus | null, now = Date.now()): 'online' | 'maint' | 'offline' {
+  if (!status || now - status.ts > 90_000) return 'offline';
+  return status.maintenance ? 'maint' : 'online';
+}
+
 export function StaffShell({
-  lang, overview, applications, pendingCount, journal, maintenance, gate,
+  lang, identity, bot, home, ops, applications, journal, maintenance, gate, pendingCount,
 }: {
   lang: Locale;
-  overview: ReactNode;
+  identity: { name: string; image: string | null; role: StaffRole };
+  bot: { name: string; avatar: string | null };
+  home: StaffHomeData;
+  ops: ReactNode;
   journal: ReactNode;
   maintenance: ReactNode;
   applications: ReactNode;
   gate: ReactNode | null;
   pendingCount: number;
 }) {
-  const t = T[lang];
-  const [tab, setTab] = useState<'overview' | 'apps' | 'journal' | 'maintenance' | 'gate'>('overview');
-  const items = [
-    { id: 'overview' as const, icon: <IconDashboard width={18} height={18}/>, label: t.overview },
-    { id: 'maintenance' as const, icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="m14 4 6 6-3 3-6-6zM12 10 3 19l2 2 9-9M16 2l6 6"/></svg>, label: lang === 'cs' ? 'Údržba' : 'Maintenance' },
-    // Vrátný (přístupy na testovací server) vidí jen head admini.
-    ...(gate != null ? [{ id: 'gate' as const, icon: <IconShieldCheck width={18} height={18}/>, label: lang === 'cs' ? 'Vrátný' : 'Gatekeeper' }] : []),
-    { id: 'apps' as const, icon: <IconFileText width={18} height={18}/>, label: t.apps, badge: pendingCount },
-    { id: 'journal' as const, icon: <IconFileText width={18} height={18}/>, label: lang==='cs'?'Provozní deník':'Operations journal' },
-  ];
+  const cs = lang === 'cs';
+  const router = useRouter();
+  const reduced = useReducedMotion();
+  const [tab, setTab] = useState<StaffTab>('home');
+  const [live, setLive] = useState(true);
+  const [samples, setSamples] = useState<TelemetrySample[]>([]);
+  const lastTs = useRef(0);
 
-  const NavButton = ({ item }: { item: (typeof items)[number] }) => (
-    <button
-      onClick={() => setTab(item.id)}
-      aria-current={tab === item.id ? 'page' : undefined}
-      className={`relative flex w-full cursor-pointer items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
-        tab === item.id ? 'text-white' : 'text-slate-400 hover:bg-white/5 hover:text-white'
-      }`}
-    >
-      {tab === item.id && (
-        <motion.span layoutId="staff-tab-pill" className="absolute inset-0 rounded-xl bg-brand-500/15 ring-1 ring-brand-400/30" transition={{ type: 'spring', bounce: 0.2, duration: 0.5 }} />
-      )}
-      <span className="relative" aria-hidden>{item.icon}</span>
-      <span className="relative">{item.label}</span>
-      {item.badge != null && item.badge > 0 && (
-        <span className="relative ml-auto rounded-full bg-brand-400/20 px-2 py-0.5 text-[11px] font-bold text-brand-200 ring-1 ring-brand-400/30">{t.appsBadge(item.badge)}</span>
-      )}
-    </button>
-  );
+  const valid = (id: string): id is StaffTab => ['home', 'ops', 'apps', 'maintenance', 'journal', ...(gate != null ? ['gate'] : [])].includes(id);
+  useEffect(() => {
+    const read = () => { const id = window.location.hash.slice(1); if (valid(id)) setTab(id); };
+    read();
+    window.addEventListener('hashchange', read);
+    return () => window.removeEventListener('hashchange', read);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const go = (id: StaffTab) => {
+    setTab(id);
+    window.history.replaceState(null, '', `#${id}`);
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  };
+
+  // Živá data: obnova každých 15 s a telemetrie z heartbeatů za dobu otevření stránky.
+  useEffect(() => {
+    if (!live) return;
+    const i = setInterval(() => router.refresh(), 15_000);
+    return () => clearInterval(i);
+  }, [router, live]);
+  useEffect(() => {
+    const s = home.status;
+    if (!s || s.ts === lastTs.current || Date.now() - s.ts > 90_000) return;
+    lastTs.current = s.ts;
+    setSamples((old) => [...old, { ts: s.ts, ping: s.ping, mem: s.mem }].slice(-40));
+  }, [home.status]);
+
+  // Stav závisí na aktuálním čase — vyhodnotíme ho až v prohlížeči (bez hydratační chyby).
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const state = mounted ? botState(home.status) : 'offline';
+  const stateLabel = { online: cs ? 'Bot online' : 'Bot online', maint: cs ? 'Údržba' : 'Maintenance', offline: cs ? 'Bot offline' : 'Bot offline' }[state];
+
+  const groups: { label: string; items: { id: StaffTab; label: string; icon: ReactNode; badge?: number }[] }[] = [
+    { label: cs ? 'Přehled' : 'Overview', items: [{ id: 'home', label: cs ? 'Velín' : 'Control room', icon: <IconDashboard width={17} height={17} /> }] },
+    {
+      label: cs ? 'Provoz' : 'Operations',
+      items: [
+        { id: 'ops', label: cs ? 'Provoz bota' : 'Bot operations', icon: <IconCpu width={17} height={17} />, badge: home.errors24h || undefined },
+        { id: 'maintenance', label: cs ? 'Údržba' : 'Maintenance', icon: <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="m14 4 6 6-3 3-6-6zM12 10 3 19l2 2 9-9M16 2l6 6" /></svg> },
+        ...(gate != null ? [{ id: 'gate' as const, label: cs ? 'Vrátný' : 'Gatekeeper', icon: <IconShieldCheck width={17} height={17} /> }] : []),
+      ],
+    },
+    {
+      label: cs ? 'Tým' : 'Team',
+      items: [
+        { id: 'apps', label: cs ? 'Nábory' : 'Applications', icon: <IconFileText width={17} height={17} />, badge: pendingCount || undefined },
+        { id: 'journal', label: cs ? 'Provozní deník' : 'Operations journal', icon: <IconBook width={17} height={17} /> },
+      ],
+    },
+  ];
+  const [title, subtitle] = HEADINGS[tab][lang];
+  const initials = identity.name.trim().slice(0, 1).toUpperCase() || 'S';
 
   return (
-    <div className="staff-shell flex flex-col gap-6 lg:flex-row lg:items-start">
-      {/* Boční panel (desktop) / horní lišta (mobil) */}
-      <aside className="shrink-0 lg:sticky lg:top-24 lg:w-52">
-        <p className="staff-nav-caption">{lang === 'cs' ? 'PRACOVNÍ PROSTOR' : 'WORKSPACE'}</p><nav className="flex flex-wrap gap-2 rounded-2xl border border-white/10 bg-white/[0.03] p-2 backdrop-blur lg:flex-col">
-          {items.map((item) => (
-            <NavButton key={item.id} item={item} />
+    <div className="staff-console pog-dashboard" data-surface="dash">
+      <aside className="staff-console-sidebar">
+        <Link href="/" className="staff-console-brand" aria-label="Pogxyz">
+          {bot.avatar ? <Image src={bot.avatar} alt="" width={36} height={36} unoptimized /> : <span className="staff-console-brand-fallback">P</span>}
+          <span><strong>Pogxyz</strong><small>{cs ? 'VELÍN TÝMU' : 'STAFF CONSOLE'}</small></span>
+        </Link>
+
+        <div className="staff-console-identity">
+          {identity.image ? <Image src={identity.image} alt="" width={40} height={40} unoptimized /> : <span className="staff-console-avatar">{initials}</span>}
+          <div className="min-w-0">
+            <strong>{identity.name}</strong>
+            <span className="staff-role" data-role={identity.role}>{ROLE_LABEL[identity.role][lang]}</span>
+          </div>
+        </div>
+
+        <nav className="staff-console-nav" aria-label={cs ? 'Sekce velínu' : 'Console sections'}>
+          {groups.map((group) => (
+            <div key={group.label} className="staff-console-group">
+              <p>{group.label}</p>
+              {group.items.map((item) => (
+                <button key={item.id} type="button" onClick={() => go(item.id)} aria-current={tab === item.id ? 'page' : undefined}>
+                  {tab === item.id && <motion.span layoutId={reduced ? undefined : 'staff-console-pill'} className="staff-console-pill" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
+                  <span className="staff-console-nav-icon" aria-hidden>{item.icon}</span>
+                  <span className="staff-console-nav-label">{item.label}</span>
+                  {item.badge ? <span className="staff-console-badge">{item.badge}</span> : null}
+                </button>
+              ))}
+            </div>
           ))}
         </nav>
+
+        <div className="staff-console-footer">
+          <div className="flex items-center gap-2"><LangSwitch lang={lang} /><ThemeToggle /></div>
+          <Link href="/dashboard"><IconArrowLeft width={15} height={15} aria-hidden />{cs ? 'Dashboard serverů' : 'Server dashboard'}</Link>
+          <button type="button" onClick={() => signOut({ callbackUrl: '/' })}><IconLogOut width={15} height={15} aria-hidden />{cs ? 'Odhlásit se' : 'Sign out'}</button>
+        </div>
       </aside>
 
-<div className="staff-sidebar-note lg:hidden" />
-      {/* Obsah */}
-      <div className="min-w-0 flex-1"><div className="staff-section-heading"><h2>{tab === 'overview' ? (lang === 'cs' ? 'Provoz botů' : 'Bot operations') : tab==='journal' ? (lang==='cs'?'Provozní deník':'Operations journal') : tab === 'maintenance' ? (lang === 'cs' ? 'Údržba' : 'Maintenance') : tab === 'gate' ? (lang === 'cs' ? 'Vrátný testovacího serveru' : 'Test server gatekeeper') : t.apps}</h2><p>{tab === 'overview' ? (lang === 'cs' ? 'Stav služeb, správa serverů a provozní nastavení.' : 'Service health, server management and operational settings.') : tab==='journal' ? (lang==='cs'?'Předání směny, provozní poznámky a historie ovládání botů.':'Shift handovers, operational notes and bot control history.') : tab === 'maintenance' ? (lang === 'cs' ? 'Provozní oznámení pro návštěvníky a správce serverů.' : 'Service announcements for visitors and server managers.') : tab === 'gate' ? (lang === 'cs' ? 'Generování přístupů pro ověřování nových členů.' : 'Issuing credentials for verifying new members.') : (lang === 'cs' ? `Přihlášky čekající na posouzení: ${pendingCount}` : `Applications awaiting review: ${pendingCount}`)}</p></div>
-        <AnimatePresence mode="wait">
-          <motion.div key={tab} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.22 }}>
-            {tab === 'overview' ? overview : tab==='journal' ? journal : tab === 'maintenance' ? maintenance : tab === 'gate' ? gate : applications}
-          </motion.div>
-        </AnimatePresence>
+      <div className="staff-console-main">
+        <header className="staff-console-topbar">
+          <div className="staff-console-crumbs"><span>POGXYZ / {cs ? 'VELÍN' : 'CONSOLE'}</span><strong>{title}</strong></div>
+          <div className="staff-console-topbar-right">
+            <span className="staff-live-pill" data-state={mounted ? state : 'pending'}><i aria-hidden />{mounted ? stateLabel : (cs ? 'Zjišťuji stav…' : 'Checking…')}{mounted && state === 'online' && home.status ? ` · ${home.status.ping} ms` : ''}</span>
+            <button type="button" className="staff-live-toggle" aria-pressed={live} onClick={() => setLive((v) => !v)} title={cs ? 'Automatické obnovení každých 15 s' : 'Auto refresh every 15 s'}>
+              <span aria-hidden data-on={live} />{live ? (cs ? 'Živě' : 'Live') : (cs ? 'Pozastaveno' : 'Paused')}
+            </button>
+            <a href="/" className="staff-console-site" target="_blank" rel="noopener noreferrer"><IconExternal width={14} height={14} aria-hidden />{cs ? 'Web' : 'Website'}</a>
+            <LocalClock lang={lang} />
+          </div>
+        </header>
+
+        <nav className="staff-console-mobile-nav" aria-label={cs ? 'Sekce velínu' : 'Console sections'}>
+          {groups.flatMap((g) => g.items).map((item) => (
+            <button key={item.id} type="button" onClick={() => go(item.id)} aria-current={tab === item.id ? 'page' : undefined}>
+              {item.icon}{item.label}{item.badge ? <span className="staff-console-badge">{item.badge}</span> : null}
+            </button>
+          ))}
+        </nav>
+
+        <main className="staff-console-content staff-content">
+          <div className="staff-console-heading">
+            <h1>{title}</h1>
+            <p>{subtitle}</p>
+          </div>
+          <AnimatePresence mode="wait">
+            <motion.div key={tab} initial={{ opacity: 0, y: reduced ? 0 : 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: reduced ? 0 : -6 }} transition={{ duration: reduced ? 0 : 0.2, ease: EASE.out }}>
+              {tab === 'home' ? <StaffHome lang={lang} name={identity.name} role={identity.role} data={home} samples={samples} pendingApps={pendingCount} onNavigate={go} />
+                : tab === 'ops' ? ops
+                : tab === 'journal' ? journal
+                : tab === 'maintenance' ? maintenance
+                : tab === 'gate' ? gate
+                : applications}
+            </motion.div>
+          </AnimatePresence>
+        </main>
       </div>
     </div>
   );

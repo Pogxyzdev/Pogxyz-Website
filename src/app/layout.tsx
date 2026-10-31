@@ -23,6 +23,8 @@ import './early-polish.css';
 import './community-upgrade.css';
 import './ui-refinement.css';
 import './halloween.css';
+import './loaders.css';
+import './login.css';
 import { MotionProvider } from '@/components/MotionProvider';
 
 const inter = Inter({ subsets: ['latin', 'latin-ext'], variable: '--font-inter', display: 'swap' });

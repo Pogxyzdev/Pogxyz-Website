@@ -39,6 +39,7 @@ import { CommandManager } from './CommandManager';
 import { UtilitySettings } from './UtilitySettings';
 import { DashboardGuides } from '@/components/DashboardGuides';
 import { ModuleOverview } from './ModuleOverview';
+import { SetupProgress } from './SetupProgress';
 import { IconVideo, IconBook } from '@/components/icons';
 import { YouTubeSettings } from './YouTubeSettings';
 import { getYouTubeHealth } from '@/lib/youtube-store';
@@ -159,6 +160,7 @@ export default async function GuildPage({ params: paramsPromise }: { params: Pro
 
   const overviewNode = (
     <div className="space-y-6">
+      <SetupProgress lang={lang} config={config} />
       <ModuleOverview lang={lang} config={config}/>
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-5">
         <StatCard icon={<IconAlert width={20} height={20} />} label={t.warnings} value={stats.warnings} tone="text-amber-300 bg-amber-500/15 ring-amber-400/25" />
@@ -488,6 +490,26 @@ export default async function GuildPage({ params: paramsPromise }: { params: Pro
     { id: 'akce', icon: <IconClock width={17} height={17} />, label: t.actions, node: actionsNode },
   ];
 
+  // Stav modulů pro tečky v bočním panelu (podle uloženého nastavení).
+  const moduleOn: Record<string, boolean | undefined> = {
+    automod: config?.automod?.enabled,
+    'anti-raid': config?.antiRaid?.enabled,
+    overeni: config?.verification?.enabled,
+    tickety: config?.tickets?.enabled ?? config?.ticketsEnabled,
+    leveling: config?.leveling?.enabled,
+    voice: config?.tempVoice?.enabled,
+    starboard: config?.starboard?.enabled,
+    navrhy: config?.suggestions?.enabled,
+    pozvanky: config?.invites?.enabled,
+    uvitani: !!config?.welcomeChannelId,
+    youtube: config?.youtube?.enabled,
+    music: config?.music?.enabled,
+    'qod-boost': !!(config?.qod?.enabled || config?.boostAnnouncement?.enabled),
+    'staff-shifts': config?.staffShifts?.enabled,
+    loa: (config?.loa as { enabled?: boolean } | undefined)?.enabled,
+  };
+  const panelsWithStatus: ShellPanel[] = panels.map((p) => (p.id in moduleOn ? { ...p, status: moduleOn[p.id] ? 'on' : 'off' } : p));
+
   // Komunitní moduly jsou součástí navigace hlavního bota.
   const eventsProps = eventsPresent && eventsEco
     ? { guildId: guild.id, eco: eventsEco, giveaway: eventsGw ?? {}, achievements: eventsAch, roles, textChannels, lang }
@@ -536,7 +558,8 @@ export default async function GuildPage({ params: paramsPromise }: { params: Pro
         guilds={shellGuilds}
         botAvatar={bot?.avatar ?? null}
         header={header}
-        panels={[...panels, ...(eventsPanels ?? [])]}
+        panels={[...panelsWithStatus, ...(eventsPanels ?? [])]}
+        botOnline={botOnline}
       />
     </>
   );

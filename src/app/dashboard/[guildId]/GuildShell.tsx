@@ -25,7 +25,7 @@ import './guild-shell.css';
 import './dashboard-controls.css';
 
 export type ShellGuild = { id: string; name: string; icon: string | null };
-export type ShellPanel = { id: string; icon: ReactNode; label: string; node: ReactNode };
+export type ShellPanel = { id: string; icon: ReactNode; label: string; node: ReactNode; status?: 'on' | 'off' };
 
 const PANEL_GROUPS = [
   { id: 'overview', ids: ['prehled', 'statistiky', 'akce'] },
@@ -163,9 +163,11 @@ export function GuildShell({
   header,
   panels,
   user,
+  botOnline,
 }: {
   lang: Locale;
   user?: DiscordIdentityData;
+  botOnline?: boolean;
   current: ShellGuild;
   guilds: ShellGuild[];
   botAvatar: string | null;
@@ -250,10 +252,29 @@ export function GuildShell({
   if (otherPanels.length) navGroups.push({ id: 'other', label: groupLabels.other, items: otherPanels });
   const activeGroup = navGroups.find((group) => group.items.some((panel) => panel.id === activePanel?.id));
   const activeDescription = PANEL_DESCRIPTIONS[activePanel?.id ?? '']?.[lang];
-  const navButtons = (compact: boolean) => navGroups.map((group) => (
-    <div key={group.id} className="module-nav-group-block">
-      <p className="module-nav-group">{group.label}</p>
-      <div className="module-nav-group-items">
+  // Sbalené skupiny navigace (pamatují se v prohlížeči); skupina s aktivní sekcí je vždy otevřená.
+  const [collapsed, setCollapsed] = useState<string[]>([]);
+  useEffect(() => {
+    try { const raw = localStorage.getItem('pog-nav-collapsed'); if (raw) setCollapsed(JSON.parse(raw)); } catch {}
+  }, []);
+  const toggleGroup = (id: string) => setCollapsed((old) => {
+    const next = old.includes(id) ? old.filter((x) => x !== id) : [...old, id];
+    try { localStorage.setItem('pog-nav-collapsed', JSON.stringify(next)); } catch {}
+    return next;
+  });
+  const navButtons = (compact: boolean) => navGroups.map((group) => {
+    const isOpen = compact || !collapsed.includes(group.id) || group.id === activeGroup?.id;
+    const activeCount = group.items.filter((p) => p.status === 'on').length;
+    return (
+    <div key={group.id} className="module-nav-group-block" data-open={isOpen}>
+      {compact ? <p className="module-nav-group">{group.label}</p> : (
+        <button type="button" className="module-nav-group module-nav-group-toggle" onClick={() => toggleGroup(group.id)} aria-expanded={isOpen}>
+          <span>{group.label}</span>
+          {activeCount > 0 && <span className="module-nav-group-count" title={lang === 'cs' ? 'Zapnuté moduly' : 'Enabled modules'}>{activeCount}</span>}
+          <IconChevronDown width={13} height={13} className="module-nav-group-chevron" aria-hidden />
+        </button>
+      )}
+      <div className="module-nav-group-items" hidden={!isOpen}>
         {group.items.map((panel) => {
           const isActive = panel.id === activePanel?.id;
           return (
@@ -274,13 +295,15 @@ export function GuildShell({
                 )}
                 <span className="module-nav-icon" aria-hidden>{panel.icon}</span>
                 <span className="module-nav-label">{panel.label}</span>
+                {panel.status && <span className="module-nav-status" data-on={panel.status === 'on'} title={panel.status === 'on' ? (lang === 'cs' ? 'Zapnuto' : 'Enabled') : (lang === 'cs' ? 'Vypnuto' : 'Disabled')} aria-label={panel.status === 'on' ? (lang === 'cs' ? 'zapnuto' : 'enabled') : (lang === 'cs' ? 'vypnuto' : 'disabled')} />}
               </motion.button>
             </div>
           );
         })}
       </div>
     </div>
-  ));
+    );
+  });
 
   return (
     <SelectionLocale.Provider value={lang}><div className="pog-dashboard min-h-screen" data-surface="dash">
@@ -290,17 +313,28 @@ export function GuildShell({
 
       <aside className="guild-sidebar fixed inset-y-0 left-0 z-40 hidden flex-col lg:flex">
         <Link href="/" className="guild-sidebar-brand flex items-center gap-2.5" aria-label="Pogxyz">
-          {botAvatar ? (
-            <Image src={botAvatar} alt="" width={38} height={38} className="guild-sidebar-brand-avatar h-[38px] w-[38px]" unoptimized />
-          ) : (
-            <BotAvatar size={38} className="guild-sidebar-brand-avatar rounded-full"/>
-          )}
+          <span className="guild-sidebar-brand-mark">
+            {botAvatar ? (
+              <Image src={botAvatar} alt="" width={38} height={38} className="guild-sidebar-brand-avatar h-[38px] w-[38px]" unoptimized />
+            ) : (
+              <BotAvatar size={38} className="guild-sidebar-brand-avatar rounded-full"/>
+            )}
+            {botOnline !== undefined && <span className="guild-sidebar-bot-dot" data-online={botOnline} title={botOnline ? (lang === 'cs' ? 'Bot je online' : 'Bot is online') : (lang === 'cs' ? 'Bot je offline' : 'Bot is offline')} />}
+          </span>
           <span className="guild-sidebar-brand-copy"><strong>Pogxyz</strong><small>{lang === 'cs' ? 'SPRÁVA SERVERU' : 'SERVER CONSOLE'}</small></span>
         </Link>
 
         <div className="guild-sidebar-server">
           <p className="guild-sidebar-label">{lang === 'cs' ? 'Aktivní server' : 'Active server'}</p>
           <GuildSwitcher lang={lang} current={current} guilds={guilds} />
+          <button
+            onClick={() => setPaletteOpen(true)}
+            className="guild-search-button flex w-full cursor-pointer items-center justify-between"
+            aria-label={lang === 'cs' ? 'Rychlé hledání sekcí' : 'Quick search for sections'}
+          >
+            <span className="flex items-center gap-2"><IconSearch width={15} height={15} aria-hidden />{lang === 'cs' ? 'Najít sekci…' : 'Find a section…'}</span>
+            <kbd>Ctrl K</kbd>
+          </button>
         </div>
 
         <nav className="desktop-module-nav" aria-label={lang === 'cs' ? 'Sekce nastavení serveru' : 'Server settings sections'}>
@@ -308,25 +342,20 @@ export function GuildShell({
         </nav>
 
         <div className="guild-sidebar-footer">
-          <button
-            onClick={() => setPaletteOpen(true)}
-            className="guild-search-button flex w-full cursor-pointer items-center justify-between"
-            aria-label={lang === 'cs' ? 'Rychlé hledání sekcí' : 'Quick search for sections'}
-          >
-            <span className="flex items-center gap-2"><IconSearch width={16} height={16} aria-hidden />{lang === 'cs' ? 'Najít sekci' : 'Find a section'}</span>
-            <kbd>Ctrl K</kbd>
-          </button>
-          <Link href="/dashboard" className="guild-sidebar-back flex items-center gap-2.5">
-            <IconArrowLeft width={16} height={16} aria-hidden />{t.backServers.replace('← ', '')}
-          </Link>
           <div className="guild-sidebar-preferences flex items-center gap-2">
             <LangSwitch lang={lang} />
             <ThemeToggle />
+            <Link href="/dashboard" className="guild-sidebar-back-icon" title={t.backServers.replace('← ', '')} aria-label={t.backServers.replace('← ', '')}>
+              <IconArrowLeft width={16} height={16} aria-hidden />
+            </Link>
           </div>
-          <button onClick={() => signOut({ callbackUrl: '/' })} className="guild-sidebar-signout flex w-full cursor-pointer items-center gap-2.5">
-            <IconLogOut width={16} height={16} aria-hidden />
-            {t.signout}
-          </button>
+          <div className="guild-sidebar-user">
+            {user?.image ? <Image src={user.image} alt="" width={34} height={34} unoptimized /> : <span className="guild-sidebar-user-fallback">{(user?.name ?? '?').slice(0, 1).toUpperCase()}</span>}
+            <span className="min-w-0 flex-1"><strong>{user?.name ?? (lang === 'cs' ? 'Přihlášený uživatel' : 'Signed-in user')}</strong><small>{lang === 'cs' ? 'Správce serveru' : 'Server manager'}</small></span>
+            <button type="button" onClick={() => signOut({ callbackUrl: '/' })} className="guild-sidebar-signout-icon" title={t.signout} aria-label={t.signout}>
+              <IconLogOut width={16} height={16} aria-hidden />
+            </button>
+          </div>
         </div>
       </aside>
 

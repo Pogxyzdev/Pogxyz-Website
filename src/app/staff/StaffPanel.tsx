@@ -67,7 +67,7 @@ function Btn({ cmd, label, confirmMsg }: { cmd: string; label: string; confirmMs
       value={cmd}
       disabled={pending}
       onClick={(e) => { if (confirmMsg && !window.confirm(confirmMsg)) e.preventDefault(); }}
-      className={`btn ${danger ? 'border border-white/10 bg-white/5 text-slate-200 hover:border-red-400/40 hover:bg-red-500/10 hover:text-red-200' : 'btn-primary'} disabled:opacity-50`}
+      className={danger ? 'btn-danger' : 'btn-primary'}
     >
       {label}
     </button>
@@ -113,7 +113,7 @@ function ServersSection({ lang, guilds, botName }: { lang: Locale; guilds: BotGu
       <AnimatePresence initial={false}>
         {open && (
           <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.25 }} className="overflow-hidden">
-            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t.serversSearch} className="mt-4 w-full rounded-xl border border-white/10 bg-ink-800 px-3.5 py-2.5 text-sm text-slate-200 outline-none transition-colors focus:border-brand-400/60 focus:ring-2 focus:ring-brand-400/25 sm:max-w-sm" />
+            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t.serversSearch} className="input-base mt-4 w-full sm:max-w-sm" />
             {filtered.length === 0 ? (
               <p className="mt-4 text-sm text-slate-500">{t.serversEmpty}</p>
             ) : (
@@ -229,7 +229,7 @@ function EaChannelSection({ lang, initial }: { lang: Locale; initial: string | n
           onChange={(e) => setValue(e.target.value)}
           pattern="\d{17,20}"
           placeholder={lang === 'cs' ? 'ID kanálu (17–20 číslic)' : 'Channel ID (17–20 digits)'}
-          className="w-64 rounded-xl border border-white/10 bg-ink-800 px-3.5 py-2.5 font-mono text-sm text-slate-200 outline-none transition-colors focus:border-brand-400/60 focus:ring-2 focus:ring-brand-400/25"
+          className="input-base !w-64 font-mono"
         />
         <button onClick={save} disabled={pending} className="btn-primary !px-4 !py-2 text-sm disabled:opacity-60">
           {pending ? '…' : lang === 'cs' ? '💾 Uložit' : '💾 Save'}
@@ -258,16 +258,9 @@ export function StaffPanel({
   const [view, setView] = useState('overview');
   const [errorSearch,setErrorSearch]=useState('');
   const [recentOnly,setRecentOnly]=useState(false);
-  const [autoRefresh,setAutoRefresh]=useState(true);
   const [ctlState, ctlAction] = useActionState<ActState, FormData>(botControl, null);
   const [blState, blAction] = useActionState<ActState, FormData>(blacklistAction, null);
-
-  // Auto-refresh každých 15 s
-  useEffect(() => {
-    if(!autoRefresh)return;
-    const i = setInterval(() => router.refresh(), 15_000);
-    return () => clearInterval(i);
-  }, [router,autoRefresh]);
+  // Automatické obnovení dat řídí velín (horní lišta „Živě“).
 
   // Toast při výsledku ovládání bota / blacklistu
   useEffect(() => {
@@ -315,7 +308,7 @@ export function StaffPanel({
         )}
       </motion.div>
 
-      <div className="flex flex-wrap items-center gap-3"><button type="button" className="btn-ghost" onClick={()=>router.refresh()}>{lang==='cs'?'Obnovit přehled':'Refresh overview'}</button><label className="flex items-center gap-2 text-sm text-slate-300"><input type="checkbox" checked={autoRefresh} onChange={e=>setAutoRefresh(e.target.checked)}/>{lang==='cs'?'Automatické obnovení':'Auto refresh'}</label></div>
+      <div className="flex flex-wrap items-center gap-3"><button type="button" className="btn-ghost btn-sm" onClick={()=>router.refresh()}>{lang==='cs'?'Obnovit teď':'Refresh now'}</button></div>
       <nav className="staff-operation-tabs" aria-label={lang === 'cs' ? 'Sekce provozu' : 'Operations sections'}>{[
         ['overview', lang === 'cs' ? 'Přehled a ovládání' : 'Overview & controls'],
         ['servers', lang === 'cs' ? 'Servery' : 'Servers'],
@@ -379,9 +372,9 @@ export function StaffPanel({
             required
             pattern="\d{17,20}"
             placeholder={t.blPh}
-            className="w-64 rounded-xl border border-white/10 bg-ink-800 px-3.5 py-2.5 font-mono text-sm text-slate-200 outline-none transition-colors focus:border-red-400/60 focus:ring-2 focus:ring-red-400/25"
+            className="input-base !w-64 font-mono"
           />
-          <button type="submit" className="btn border border-red-400/30 bg-red-500/15 text-red-200 hover:bg-red-500/25">⛔ {t.blAdd}</button>
+          <button type="submit" className="btn-danger">⛔ {t.blAdd}</button>
         </form>
         <AnimatePresence>
           {blState && (

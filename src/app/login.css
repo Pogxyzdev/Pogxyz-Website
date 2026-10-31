@@ -1,0 +1,97 @@
+/* Přihlášení přes Discord — rozdělená obrazovka (značka vlevo, přihlášení vpravo). */
+.login-screen {
+  --login-accent: #8b5cf6;
+  --login-bg: #0c0b10;
+  --login-panel: #121017;
+  --login-line: rgba(255, 255, 255, 0.08);
+  --login-text: #efebf5;
+  --login-muted: #a49cb1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  min-height: 100vh;
+  background: var(--login-bg);
+}
+html.halloween-mode .login-screen { --login-accent: #f27a24; --login-bg: #0d0d0c; --login-panel: #131312; }
+html[data-theme="light"] .login-screen { --login-bg: #f4f2f8; --login-panel: #ffffff; --login-line: rgba(40, 20, 60, 0.1); --login-text: #1d1726; --login-muted: #5f566c; }
+.login-screen[data-variant="staff"] { --login-accent: #f87171; }
+
+.login-brand {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  overflow: hidden;
+  padding: 36px clamp(28px, 5vw, 72px);
+  border-right: 1px solid var(--login-line);
+  background:
+    radial-gradient(ellipse at 15% 0%, color-mix(in srgb, var(--login-accent) 28%, transparent), transparent 55%),
+    radial-gradient(ellipse at 100% 100%, color-mix(in srgb, var(--login-accent) 14%, transparent), transparent 50%),
+    var(--login-bg);
+}
+.login-brand::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1.4px); background-size: 26px 26px; mask-image: linear-gradient(180deg, #000, transparent 85%); pointer-events: none; }
+.login-brand-glow { position: absolute; right: -120px; top: 30%; width: 380px; height: 380px; border-radius: 999px; background: radial-gradient(circle, color-mix(in srgb, var(--login-accent) 22%, transparent), transparent 65%); filter: blur(10px); pointer-events: none; }
+.login-brand-mark { position: relative; display: inline-flex; align-items: center; gap: 12px; color: var(--login-text); font-size: 19px; font-weight: 800; letter-spacing: -0.01em; }
+.login-brand-copy { position: relative; max-width: 520px; }
+.login-kicker { display: inline-flex; padding: 5px 12px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--login-accent) 45%, transparent); background: color-mix(in srgb, var(--login-accent) 12%, transparent); color: color-mix(in srgb, var(--login-accent) 70%, white); font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.login-brand-copy h1 { margin-top: 18px; color: var(--login-text); font-family: var(--font-display), system-ui, sans-serif; font-size: clamp(32px, 4vw, 52px); font-weight: 800; line-height: 1.05; letter-spacing: -0.035em; }
+.login-brand-copy > p { margin-top: 16px; color: var(--login-muted); font-size: 17px; line-height: 1.7; }
+.login-features { display: grid; gap: 12px; margin-top: 28px; }
+.login-features li { display: flex; align-items: center; gap: 12px; color: var(--login-text); font-size: 15px; font-weight: 550; }
+.login-features span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--login-accent) 40%, transparent); background: color-mix(in srgb, var(--login-accent) 12%, transparent); color: color-mix(in srgb, var(--login-accent) 75%, white); }
+.login-proof { position: relative; display: inline-flex; align-items: center; gap: 8px; color: var(--login-muted); font-size: 13.5px; font-weight: 600; }
+.login-proof svg { color: var(--login-accent); }
+
+.login-panel { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 36px 24px; background: var(--login-bg); }
+.login-panel-top { position: absolute; top: 24px; right: 28px; display: flex; align-items: center; gap: 8px; }
+.login-card-pro { width: min(420px, 100%); padding: 34px 32px 28px; border: 1px solid var(--login-line); border-radius: 22px; background: var(--login-panel); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35); text-align: center; }
+html[data-theme="light"] .login-card-pro { box-shadow: 0 24px 60px rgba(60, 30, 90, 0.12); }
+.login-avatar { position: relative; width: 72px; height: 72px; margin: 0 auto 18px; }
+.login-avatar img, .login-avatar > * { border-radius: 999px; box-shadow: 0 0 0 4px var(--login-panel), 0 0 0 6px color-mix(in srgb, var(--login-accent) 55%, transparent); }
+.login-avatar-badge { position: absolute; right: -4px; bottom: -2px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 999px; border: 3px solid var(--login-panel); background: var(--login-accent); color: #fff; box-shadow: none !important; }
+.login-card-pro h2 { color: var(--login-text); font-size: 22px; font-weight: 750; letter-spacing: -0.02em; }
+.login-card-sub { margin-top: 8px; color: var(--login-muted); font-size: 14.5px; line-height: 1.6; }
+.login-discord-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 50px;
+  margin-top: 24px;
+  border-radius: 12px;
+  background: #5865f2;
+  color: #fff;
+  font-size: 15.5px;
+  font-weight: 700;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 8px 24px rgba(88, 101, 242, 0.35);
+  cursor: pointer;
+  transition: background-color 160ms, box-shadow 160ms, transform 120ms;
+}
+.login-discord-btn svg { width: 22px; height: 22px; }
+@media (hover: hover) and (pointer: fine) { .login-discord-btn:hover { background: #4752c4; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 10px 30px rgba(88, 101, 242, 0.45); } }
+.login-discord-btn:active { transform: scale(0.98); }
+.login-discord-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--login-panel), 0 0 0 5px #8b95f7; }
+.login-privacy { margin-top: 20px; padding: 14px 16px; border: 1px solid var(--login-line); border-radius: 14px; background: color-mix(in srgb, var(--login-bg) 70%, transparent); text-align: left; }
+.login-privacy strong { display: flex; align-items: center; gap: 7px; color: var(--login-text); font-size: 13px; }
+.login-privacy ul { display: grid; gap: 6px; margin-top: 10px; }
+.login-privacy li { display: flex; align-items: center; gap: 8px; color: var(--login-muted); font-size: 13px; }
+.login-privacy li svg { color: #34d399; }
+.login-privacy p { margin-top: 8px; color: var(--login-muted); font-size: 12.5px; }
+.login-terms { margin-top: 16px; color: var(--login-muted); font-size: 12px; }
+.login-terms a { color: var(--login-text); text-decoration: underline; text-decoration-color: var(--login-line); text-underline-offset: 3px; }
+.login-signout { margin-top: 22px; }
+.login-back { color: var(--login-muted); font-size: 13.5px; }
+.login-back:hover { color: var(--login-text); }
+
+@media (max-width: 900px) {
+  .login-screen { grid-template-columns: minmax(0, 1fr); }
+  .login-brand { gap: 22px; padding: 24px 20px 30px; border-right: 0; border-bottom: 1px solid var(--login-line); }
+  .login-brand-copy h1 { font-size: 30px; }
+  .login-brand-copy > p { font-size: 15px; }
+  .login-features, .login-brand-glow, .login-proof { display: none; }
+  .login-panel { justify-content: flex-start; padding: 28px 16px 40px; }
+  .login-panel-top { position: static; align-self: flex-end; }
+  .login-card-pro { padding: 28px 20px 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .login-discord-btn { transition: none; } }
