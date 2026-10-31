@@ -574,6 +574,7 @@ export type AntiRaidConfig = {
 };
 
 export type LevelRoleReward = { level: number; roleId: string };
+export type LevelXpBoostRole = { roleId: string; multiplier: number };
 export type LevelingConfig = {
   enabled: boolean;
   xpPerMessage: number;
@@ -582,6 +583,7 @@ export type LevelingConfig = {
   levelUpMessage: string;
   levelUpChannelId: string | null;
   roleRewards: LevelRoleReward[];
+  xpBoostRoles?: LevelXpBoostRole[];
   ignoredChannels: string[];
   noXpRoles: string[];
 };
