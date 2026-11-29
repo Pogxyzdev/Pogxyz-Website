@@ -157,17 +157,27 @@ html.christmas .landing-shell .signature-hero {
 html.christmas .landing-shell .signature-copy h1 { color: var(--paper-ink); }
 html.christmas .landing-shell .signature-copy h1 em { color: var(--winter-gold); font-family: Georgia, serif; font-style: italic; font-weight: 500; }
 html.christmas .landing-shell .signature-visual { align-self: center; }
-.winter-illustration {
-  position: relative;
-  width: 100%;
-  isolation: isolate;
-  border-radius: 46% 46% 9px 9px / 42% 42% 9px 9px;
-  border: 2px solid #e8c38c;
-  padding: 5px;
-  background: #70506a;
-  box-shadow: 0 0 0 1px #412d45, 0 16px 44px #12131b30;
+.winter-profile {
+  display: grid;
+  place-items: center;
+  padding: clamp(24px, 4vw, 48px);
+  border: 1px solid var(--winter-edge);
+  border-radius: 24px 24px 8px 8px;
+  background: url('/winter-evergreen.svg') right top / 34% auto no-repeat,
+    url('/winter-parcels.svg') left 2% bottom 2% / 19% auto no-repeat,
+    radial-gradient(ellipse at center, var(--violet-wash), var(--winter-field) 80%);
 }
-.winter-illustration img { display: block; width: 100%; height: auto; border-radius: inherit; }
+.winter-profile-image {
+  display: block;
+  width: min(76%, 330px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  border-radius: 18%;
+  box-shadow: 0 0 0 1px var(--winter-edge), 0 14px 32px #10101e38;
+}
+html.christmas .landing-shell .signature-copy h1 { text-wrap: balance; }
+html.christmas .landing-shell .signature-copy h1 em { display: block; }
 html.christmas .landing-shell .portrait-modules {
   margin: 7px 0 0; border: 1px solid var(--winter-edge); border-radius: 6px 6px 14px 14px;
   background: var(--pine-wash);
