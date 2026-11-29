@@ -11,7 +11,6 @@
   min-height: 100vh;
   background: var(--login-bg);
 }
-html.halloween-mode .login-screen { --login-accent: #f27a24; --login-bg: #0d0d0c; --login-panel: #131312; }
 html[data-theme="light"] .login-screen { --login-bg: #f4f2f8; --login-panel: #ffffff; --login-line: rgba(40, 20, 60, 0.1); --login-text: #1d1726; --login-muted: #5f566c; }
 .login-screen[data-variant="staff"] { --login-accent: #f87171; }
 

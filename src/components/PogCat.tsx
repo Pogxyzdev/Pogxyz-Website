@@ -4,21 +4,22 @@ import {useWebLocale} from './LocaleProvider';
 // Animovaný maskot — černá ninja kočka z profilovky bota.
 // Mrká, švihá ocasem, cuká ouškem, drží katanu a oči sledují kurzor.
 
+import { ChristmasHat } from './ChristmasHat';
 import { useEffect, useId } from 'react';
 import { motion, useMotionValue, useSpring, useReducedMotion } from 'motion/react';
 
 export const CAT_COLORS = {
-  fur: '#15110e',
-  furLight: '#2a1c14',
-  rim: 'rgba(255, 153, 67, 0.58)',
-  earInner: '#a64c21',
+  fur: '#101b1c',
+  furLight: '#233435',
+  rim: 'rgba(163, 206, 186, 0.58)',
+  earInner: '#a25862',
   eye: '#ffc16e',
   eyeGlow: '#ffe5a8',
   pupil: '#100b08',
   blade: '#cbd5e1',
   bladeEdge: '#f1f5f9',
-  wrap: '#b84f23',
-  guard: '#ffad4d',
+  wrap: '#963e50',
+  guard: '#dbbc80',
 };
 const C = CAT_COLORS;
 
@@ -76,7 +77,7 @@ export function PogCat({ className }: { className?: string }) {
           <stop offset="100%" stopColor={C.eye} />
         </radialGradient>
         <linearGradient id="pc-badge" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#ffad4d" />
+          <stop offset="0%" stopColor="#dbbc80" />
           <stop offset="100%" stopColor="#d85b16" />
         </linearGradient>
       </defs>
@@ -137,12 +138,7 @@ export function PogCat({ className }: { className?: string }) {
         strokeWidth="2.5"
       />
 
-      {/* Dýňová čepice mezi oušky. */}
-      <g>
-        <path d="M173 31 C 171 20 178 15 187 17 L 190 31 Z" fill="#627340" stroke="#9ba85b" strokeWidth="2" />
-        <path d="M180 30 C 158 23 145 37 147 53 C 149 68 162 75 180 76 C 198 75 211 68 213 53 C 215 37 202 23 180 30 Z" fill="#ed7626" stroke="#ffb65c" strokeWidth="2.5" />
-        <path d="M180 31 C 173 42 173 63 180 75 M163 31 C 157 43 158 63 170 72 M197 31 C 203 43 202 63 190 72" fill="none" stroke="#b64d1d" strokeWidth="2.5" />
-      </g>
+      <ChristmasHat cx={180} cy={73} w={84} />
 
       {/* Oči — mrkají; zorničky sledují kurzor */}
       <g className="animate-cat-blink" style={{ transformOrigin: '180px 140px' }}>
@@ -235,12 +231,7 @@ export function PogCatPeek({ className, wave = false }: { className?: string; wa
       <path d="M166 52 L 163 26 L 146 40 Z" fill={C.earInner} opacity="0.8" />
       {/* Hlava (spodek schovaný za hranou) */}
       <path d="M34 86 C 34 54, 62 38, 110 38 C 158 38, 186 54, 186 86 C 186 112, 170 130, 110 130 C 50 130, 34 112, 34 86 Z" fill={C.fur} stroke={C.rim} strokeWidth="2" />
-      {/* Menší dýně, která nepřekryje ouška ani oči. */}
-      <g>
-        <path d="M106 12 C 105 5 110 2 116 4 L 118 12 Z" fill="#627340" stroke="#9ba85b" strokeWidth="1.5" />
-        <path d="M110 12 C 96 8 88 17 89 27 C 90 36 99 40 110 41 C 121 40 130 36 131 27 C 132 17 124 8 110 12 Z" fill="#ed7626" stroke="#ffb65c" strokeWidth="1.7" />
-        <path d="M110 12 C 106 19 106 32 110 40 M99 13 C 95 20 96 32 103 38 M121 13 C 125 20 124 32 117 38" fill="none" stroke="#b64d1d" strokeWidth="1.6" />
-      </g>
+      <ChristmasHat cx={110} cy={40} w={54} />
       {/* Oči */}
       <g className="animate-cat-blink" style={{ transformOrigin: '110px 88px' }}>
         <ellipse cx="82" cy="88" rx="17" ry="19" fill={`url(#${eyeId})`} />

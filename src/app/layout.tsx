@@ -8,7 +8,6 @@ import { getBotInfo } from '@/lib/discord';
 import { TurnstileGate } from '@/components/TurnstileGate';
 import { SkyBackdrop } from '@/components/SkyBackdrop';
 import { Toaster } from '@/components/Toaster';
-import { HalloweenEffects } from '@/components/HalloweenEffects';
 import './globals.css';
 import './maintenance.css';
 import './menus.css';
@@ -22,9 +21,10 @@ import './ticket-story.css';
 import './early-polish.css';
 import './community-upgrade.css';
 import './ui-refinement.css';
-import './halloween.css';
+import './music-preview.css';
 import './loaders.css';
 import './login.css';
+import './christmas.css';
 import { MotionProvider } from '@/components/MotionProvider';
 
 const inter = Inter({ subsets: ['latin', 'latin-ext'], variable: '--font-inter', display: 'swap' });
@@ -59,14 +59,14 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#08080c',
+  themeColor: '#102923',
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const lang=await getLocale();
   const nonce=(await headers()).get('x-nonce')??undefined;
   return (
-    <html lang={lang} className={`${inter.variable} ${grotesk.variable} ${brand.variable} ${mono.variable} halloween-mode`} suppressHydrationWarning>
+    <html lang={lang} className={`${inter.variable} ${grotesk.variable} ${brand.variable} ${mono.variable} christmas`} suppressHydrationWarning>
       <head>
         {/* Anti-flash: téma nastavíme dřív, než se stránka vykreslí (statický skript bez vstupu). */}
         <script nonce={nonce}
@@ -78,7 +78,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body><LocaleProvider lang={lang}><MotionProvider>
         <SkyBackdrop />
         {children}
-        <HalloweenEffects />
+        <div className="christmas-trim" aria-hidden="true" />
         <TurnstileGate /><SystemGuard />
         <Toaster />
       </MotionProvider></LocaleProvider></body>

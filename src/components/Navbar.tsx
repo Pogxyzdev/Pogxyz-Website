@@ -29,7 +29,7 @@ export function Navbar({ botAvatar, botName, lang, user }: { botAvatar?: string 
 
   return <header className="brand-nav">
     <nav className="container-page brand-nav-inner" aria-label={lang === 'cs' ? 'Hlavní navigace' : 'Main navigation'}>
-      <div className="nav-brand-group">{user && <AccountMenu user={user} lang={lang} />}<Link href="/" className="brand-wordmark" aria-label={lang === 'cs' ? 'Pogxyz — úvod' : 'Pogxyz — home'}><BotAvatar src={botAvatar} size={46} alt="" className="brand-logo-image" /><span className="brand-wordmark-copy"><span>{botName ?? 'Pogxyz'}</span><small><span aria-hidden="true">🎃</span>{lang === 'cs' ? 'BOT PRO DISCORD' : 'DISCORD BOT'}</small></span></Link></div>
+      <div className="nav-brand-group">{user && <AccountMenu user={user} lang={lang} />}<Link href="/" className="brand-wordmark" aria-label={lang === 'cs' ? 'Pogxyz — úvod' : 'Pogxyz — home'}><BotAvatar src={botAvatar} size={46} alt="" className="brand-logo-image" /><span className="brand-wordmark-copy"><span>{botName ?? 'Pogxyz'}</span><small><span aria-hidden="true">✦</span>{lang === 'cs' ? 'BOT PRO DISCORD' : 'DISCORD BOT'}</small></span></Link></div>
       <div className="brand-nav-links">{primary.map(([href, label]) => <Link key={href} href={href}>{navIcon(href)}{label}</Link>)}
         <div className="brand-more" ref={moreRef}><button type="button" onClick={() => setMore(value => !value)} aria-expanded={more} aria-controls="extra-navigation">{t.vice}<IconChevronDown width={15} height={15} aria-hidden /></button>
           {more && <div id="extra-navigation" className="brand-dropdown">{extra.map(([href, label]) => <Link key={href} href={href} onClick={() => setMore(false)}>{navIcon(href)}{label}</Link>)}</div>}

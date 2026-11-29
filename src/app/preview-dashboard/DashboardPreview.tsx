@@ -27,7 +27,7 @@ const communityPanels = [
       { id: '2', name: 'pogfan', avatar: 'https://cdn.discordapp.com/embed/avatars/2.png', total: 18, joins: 20, left: 3, fake: 1, bonus: 2 },
       { id: '3', name: 'kocka', avatar: 'https://cdn.discordapp.com/embed/avatars/3.png', total: 7, joins: 8, left: 1, fake: 0, bonus: 0 },
     ]} /> },
-  { id: 'uvitani', label: 'Uvítací obrázek', icon: <IconImage width={18} height={18} />, node: <WelcomeCardConfig guildId="preview" lang="cs" guildName="Pogxyz Community" initial={{ enabled: true, theme: 'halloween', backgroundUrl: null, accentColor: null, overline: 'NOVÝ ČLEN', title: 'Vítej, {username}!', subtitle: 'Jsi náš {count}. člen na serveru {server}' }} /> },
+  { id: 'uvitani', label: 'Uvítací obrázek', icon: <IconImage width={18} height={18} />, node: <WelcomeCardConfig guildId="preview" lang="cs" guildName="Pogxyz Community" initial={{ enabled: true, theme: 'forest', backgroundUrl: null, accentColor: null, overline: 'NOVÝ ČLEN', title: 'Vítej, {username}!', subtitle: 'Jsi náš {count}. člen na serveru {server}' }} /> },
 ];
 
 function PreviewSettings({ title, description, options }: { title: string; description: string; options: string[] }) {

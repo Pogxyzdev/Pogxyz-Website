@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 260 128" fill="none">
+  <defs>
+    <g id="pine" stroke-linecap="round">
+      <path d="M0 0Q35 1 76 -6" stroke="#a18e62" stroke-width="2"/>
+      <path d="M9 0l16 -13M16 0l19 -17M24 -1l19 -18M32 -2l19 -17M42 -3l18 -15M52 -4l15 -12M60 -5l13 -8M14 0l18 10M23 -1l19 13M33 -2l21 12M43 -3l19 9M53 -4l18 7M63 -5l12 4" stroke="#619985" stroke-width="2"/>
+    </g>
+    <radialGradient id="glass" cx=".32" cy=".24" r=".85"><stop stop-color="#ec9a92"/><stop offset=".4" stop-color="#b74654"/><stop offset="1" stop-color="#722c41"/></radialGradient>
+  </defs>
+  <g stroke="#c8b079" stroke-width="1.2"><path d="M141 4v46m49 -46v70m37 -72v33"/><path d="M138 51h6v4h-6zm48 24h8v5h-8z" fill="#bca473"/></g>
+  <circle cx="141" cy="66" r="12" fill="#d3b579"/><path d="m130 65 5 -4 6 5 6 -5 5 4m-21 5 5 -4 5 5 6 -5 5 4" stroke="#fff0c8"/>
+  <circle cx="190" cy="97" r="18" fill="url(#glass)"/><path d="M174 90q16 9 32 0m-33 9q17 10 34 0" stroke="#f2c1a0" stroke-width="1.2"/>
+  <path d="m227 33 2 9 8 2 -8 3 -2 9 -3 -9 -8 -3 8 -2Z" fill="#dbbc7b"/>
+  <path d="M260 1Q170 3 79 23L25 28" stroke="#806e4b" stroke-width="3"/>
+  <g><use xlink:href="#pine" transform="translate(252 0) rotate(151)"/><use xlink:href="#pine" transform="translate(231 3) rotate(126) scale(.83)"/><use xlink:href="#pine" transform="translate(215 5) rotate(180)"/><use xlink:href="#pine" transform="translate(177 9) rotate(145) scale(.85)"/><use xlink:href="#pine" transform="translate(149 13) rotate(178)"/><use xlink:href="#pine" transform="translate(110 18) rotate(153) scale(.74)"/><use xlink:href="#pine" transform="translate(81 23) rotate(177) scale(.8)"/></g>
+  <g fill="#bb5260"><circle cx="111" cy="20" r="3"/><circle cx="117" cy="22" r="3.6"/><circle cx="114" cy="15" r="3"/><circle cx="212" cy="9" r="4"/><circle cx="219" cy="12" r="3"/></g>
+</svg>

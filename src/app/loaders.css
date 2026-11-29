@@ -7,7 +7,6 @@
 .page-loader-bar { position: relative; width: 180px; height: 3px; overflow: hidden; border-radius: 999px; background: rgba(255, 255, 255, 0.08); }
 .page-loader-bar i { position: absolute; inset: 0 auto 0 0; width: 40%; border-radius: inherit; background: linear-gradient(90deg, transparent, var(--loader-accent, #a78bfa), transparent); animation: loader-slide 1.2s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
 .page-loader-text { min-height: 20px; color: #b9b0c6; font-size: 14px; font-weight: 500; animation: loader-fade 1.6s ease-in-out; }
-html.halloween-mode { --loader-accent: #ff9b43; }
 html[data-theme="light"] .page-loader-text { color: #5f566c; }
 html[data-theme="light"] .page-loader-bar { background: rgba(40, 20, 60, 0.1); }
 @keyframes loader-spin { to { transform: rotate(360deg); } }
@@ -17,7 +16,6 @@ html[data-theme="light"] .page-loader-bar { background: rgba(40, 20, 60, 0.1); }
 
 /* Kostra dashboardu */
 .dash-skeleton { --sk-base: #15131b; --sk-shine: #1f1b28; display: grid; grid-template-columns: 288px minmax(0, 1fr); min-height: 100vh; background: #0d0c11; }
-html.halloween-mode .dash-skeleton { --sk-base: #161514; --sk-shine: #21201e; background: #0e0e0d; }
 html[data-theme="light"] .dash-skeleton { --sk-base: #ece8f1; --sk-shine: #f6f3f9; background: #f6f4f9; }
 .dash-skeleton-side { display: flex; flex-direction: column; gap: 12px; padding: 22px 18px; border-right: 1px solid rgba(255, 255, 255, 0.06); }
 .dash-skeleton-main { padding: 22px 40px; }

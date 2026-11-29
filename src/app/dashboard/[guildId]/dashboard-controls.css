@@ -1,7 +1,7 @@
 /* =====================================================================
    Dashboard controls — jednotný, střídmý vzhled ovládacích prvků.
    Vše je pod .pog-dashboard[data-surface], aby to přebilo starší vrstvy
-   (polish.css, ui-refinement.css, halloween.css) jen uvnitř dashboardu.
+   (polish.css, ui-refinement.css) jen uvnitř dashboardu.
    ===================================================================== */
 
 .pog-dashboard[data-surface] {
@@ -26,22 +26,6 @@
   --ctl-radius-lg: 14px;
   --ctl-h: 40px;
   --ctl-ease: cubic-bezier(0.23, 1, 0.32, 1);
-}
-html.halloween-mode .pog-dashboard[data-surface] {
-  --ctl-accent: #f27a24;
-  --ctl-accent-hover: #ff8d3d;
-  --ctl-accent-text: #1b1008;
-  --ctl-accent-soft: rgba(242, 122, 36, 0.12);
-  --ctl-accent-line: rgba(255, 155, 67, 0.42);
-  --ctl-accent-ring: rgba(242, 122, 36, 0.3);
-  --ctl-surface: #141414;
-  --ctl-surface-raised: #1a1a1a;
-  --ctl-field: #0e0e0e;
-  --ctl-field-hover: #121212;
-  --ctl-line: rgba(255, 237, 216, 0.08);
-  --ctl-line-strong: rgba(255, 237, 216, 0.14);
-  --ctl-muted: #ada59c;
-  --ctl-subtle: #857d74;
 }
 html[data-theme="light"] .pog-dashboard[data-surface] {
   --ctl-surface: #ffffff;

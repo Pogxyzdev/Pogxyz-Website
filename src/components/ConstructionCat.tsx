@@ -6,6 +6,7 @@ import {useWebLocale} from './LocaleProvider';
 // WrenchPeekCat — druhá kočka vykukuje zpoza hrany s francouzákem,
 // mrká a očima sleduje kurzor.
 
+import { ChristmasHat } from './ChristmasHat';
 import { motion } from 'motion/react';
 import { CAT_COLORS as C, usePupilFollow } from './PogCat';
 
@@ -36,25 +37,12 @@ function Dust({ x, y, r, delay }: { x: number; y: number; r: number; delay: numb
   );
 }
 
-/** Dýňová čepice posazená mezi kočičí ouška. */
-function PumpkinHat({ cx, cy, w }: { cx: number; cy: number; w: number }) {
-  const half = w / 2;
-  const centerY = cy - w * 0.28;
-  const radiusY = w * 0.22;
-  return (
-    <g>
-      <path d={`M ${cx - 5} ${centerY - radiusY + 3} C ${cx - 7} ${centerY - radiusY - 9}, ${cx + 1} ${centerY - radiusY - 13}, ${cx + 9} ${centerY - radiusY - 5} L ${cx + 8} ${centerY - radiusY + 4} Z`} fill="#627340" stroke="#9ba85b" strokeWidth="2" />
-      <path d={`M ${cx - 4} ${centerY - radiusY + 5} C ${cx - half * .82} ${centerY - radiusY - 1}, ${cx - half} ${centerY - 1}, ${cx - half * .88} ${centerY + radiusY * .55} C ${cx - half * .6} ${centerY + radiusY + 3}, ${cx + half * .6} ${centerY + radiusY + 3}, ${cx + half * .88} ${centerY + radiusY * .55} C ${cx + half} ${centerY - 1}, ${cx + half * .82} ${centerY - radiusY - 1}, ${cx + 4} ${centerY - radiusY + 5} Z`} fill="#ed7626" stroke="#ffb65c" strokeWidth="2.5" />
-      <path d={`M ${cx} ${centerY - radiusY + 4} C ${cx - 7} ${centerY - 5}, ${cx - 7} ${centerY + 10}, ${cx} ${centerY + radiusY} M ${cx - 16} ${centerY - radiusY + 8} C ${cx - 23} ${centerY - 3}, ${cx - 19} ${centerY + 10}, ${cx - 10} ${centerY + radiusY - 2} M ${cx + 16} ${centerY - radiusY + 8} C ${cx + 23} ${centerY - 3}, ${cx + 19} ${centerY + 10}, ${cx + 10} ${centerY + radiusY - 2}`} fill="none" stroke="#b64d1d" strokeWidth="2" />
-    </g>
-  );
-}
 
 /** Kočka-stavař: sedí, buší kladivem do cedule EARLY ACCESS. */
 export function BuilderCat({ className, sign = ['EARLY', 'ACCESS'] }: { className?: string; sign?: [string, string] }) {
   const en=useWebLocale()==='en';
   return (
-    <svg viewBox="0 0 420 330" className={className} role="img" aria-label={en?"Builder cat in a helmet hammering a sign":"Kočka stavař s přilbou zatlouká ceduli"}>
+    <svg viewBox="0 0 420 330" className={className} role="img" aria-label={en?"Builder cat in a Christmas hat hammering a sign":"Kočka stavař s vánoční čepicí zatlouká ceduli"}>
       <defs>
         <radialGradient id="bc-eye" cx="50%" cy="42%" r="65%">
           <stop offset="0%" stopColor={C.eyeGlow} />
@@ -134,8 +122,7 @@ export function BuilderCat({ className, sign = ['EARLY', 'ACCESS'] }: { classNam
           strokeWidth="2.5"
         />
 
-        {/* Dýně mezi oušky */}
-        <PumpkinHat cx={145} cy={84} w={104} />
+        <ChristmasHat cx={145} cy={84} w={104} />
 
         {/* Oči — soustředěné na hřebík (zorničky mírně doprava dolů) */}
         <g className="animate-cat-blink" style={{ transformOrigin: '145px 134px' }}>
@@ -192,7 +179,7 @@ export function WrenchPeekCat({ className }: { className?: string }) {
       viewBox="0 0 260 160"
       className={className}
       role="img"
-      aria-label={en?"Cat peeking out with a helmet and wrench":"Vykukující kočka s přilbou a francouzákem"}
+      aria-label={en?"Cat peeking out with a Christmas hat and wrench":"Vykukující kočka s vánoční čepicí a francouzákem"}
       variants={{
         hidden: { y: '105%' },
         visible: { y: '10%', transition: { type: 'spring', stiffness: 120, damping: 15, delay: 0.5 } },
@@ -221,9 +208,8 @@ export function WrenchPeekCat({ className }: { className?: string }) {
       {/* Hlava */}
       <path d="M42 108 C 42 78, 68 62, 118 62 C 168 62, 194 78, 194 108 C 194 136, 176 160, 118 160 C 60 160, 42 136, 42 108 Z" fill={C.fur} stroke={C.rim} strokeWidth="2" />
 
-      {/* Dýně lehce nakřivo jako klobouk. */}
       <g transform="rotate(-7 118 68)">
-        <PumpkinHat cx={118} cy={70} w={92} />
+        <ChristmasHat cx={118} cy={70} w={92} />
       </g>
 
       {/* Oči */}
