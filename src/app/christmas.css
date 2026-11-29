@@ -1,13 +1,13 @@
 html.christmas {
-  --winter-night: #12151d;
-  --winter-panel: #1e282a;
-  --winter-field: #172021;
+  --winter-night: #151624;
+  --winter-panel: #1b3031;
+  --winter-field: #172c2d;
   --winter-mint: #a9dfc2;
   --winter-mint-ink: #14291f;
   --winter-gold: #e5c58a;
   --winter-line: #789d873e;
   --winter-hero: #203d33;
-  --winter-action: #9e3047;
+  --winter-action: #ad324f;
   --winter-action-ink: #fff9f1;
   --loader-accent: var(--winter-mint);
 }
@@ -22,9 +22,6 @@ html.christmas[data-theme="light"] {
   --winter-hero: #deede2;
   --winter-action: #942d45;
   --winter-action-ink: #fffdf4;
-}
-html.christmas body, html.christmas .site-atmosphere {
-  background: radial-gradient(ellipse at top right, var(--winter-hero), transparent 56%), var(--winter-night);
 }
 html.christmas .landing-shell {
   --landing-line: var(--winter-line);
@@ -85,8 +82,6 @@ html.christmas .login-avatar-badge { color: var(--winter-action-ink); background
 /* The artwork and type share the first fold like an open Christmas card. */
 html.christmas .landing-shell .signature-hero {
   position: relative;
-  background: radial-gradient(ellipse at 86% 30%, #60213845, transparent 49%),
-    linear-gradient(115deg, var(--winter-field), var(--winter-night) 73%);
 }
 html.christmas .landing-shell .signature-grid {
   grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
@@ -94,36 +89,10 @@ html.christmas .landing-shell .signature-grid {
 }
 html.christmas .landing-shell .signature-visual { max-width: none; }
 html.christmas .landing-shell .signature-visual::before { content: none; }
-html.christmas .landing-shell .signature-copy h1 em { color: var(--winter-gold); }
-.winter-postcard {
-  position: relative;
-  overflow: hidden;
-  border-radius: 20px 20px 3px 3px;
-  background: #201728;
-  border: 1px solid #b9a27883;
-}
-.winter-postcard img { display: block; width: 100%; height: auto; }
-.winter-postcard::after {
-  content: '';
-  pointer-events: none;
-  position: absolute;
-  inset: 6px;
-  border: 1px solid #fbeac538;
-  border-radius: 15px 15px 2px 2px;
-}
 html.christmas .landing-shell .portrait-modules {
-  margin-top: 0;
   min-height: 50px;
-  background: var(--winter-field);
-  border-color: var(--winter-line);
-  border-top: 0;
-  border-radius: 0 0 16px 16px;
 }
 html.christmas .landing-shell .portrait-modules svg { color: var(--winter-gold); }
-html.christmas .landing-shell .landing-final-cta {
-  background: url('/winter-evergreen.svg') right top / clamp(100px, 17vw, 205px) auto no-repeat,
-    linear-gradient(115deg, var(--winter-field) 18%, var(--winter-hero));
-}
 .winter-atmosphere {
   position: fixed;
   inset: 0;
@@ -132,26 +101,10 @@ html.christmas .landing-shell .landing-final-cta {
   pointer-events: none;
 }
 .winter-lights {
-  height: 18px;
-  background: url('/winter-lights.svg') center top / 224px 18px repeat-x;
+  height: 21px;
+  background: url('/winter-lights.svg') center top / 240px 21px repeat-x;
   filter: drop-shadow(0 0 3px #f2bb7199);
   animation: winter-lamplight 5s ease-in-out infinite alternate;
-}
-.winter-flake {
-  position: absolute;
-  top: -2rem;
-  color: #f2f7ff;
-  line-height: 1;
-  opacity: 0;
-  text-shadow: 0 1px 2px #35556566;
-  animation: winter-snowfall 20s linear infinite;
-}
-@keyframes winter-snowfall {
-  0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
-  5% { opacity: .78; }
-  22% { transform: translate3d(var(--drift), 44vh, 0) rotate(46deg); }
-  41% { opacity: .6; }
-  49%, 100% { transform: translate3d(0, calc(100vh + 4rem), 0) rotate(105deg); opacity: 0; }
 }
 @keyframes winter-lamplight {
   from { opacity: .76; }
@@ -171,4 +124,135 @@ html.christmas .landing-shell .landing-final-cta {
 }
 @media print, (forced-colors: active) {
   .winter-atmosphere { display: none; }
+}
+
+/* Three inks recur in the illustrations, page headers and painted card edges. */
+html.christmas {
+  --berry-wash: #452537;
+  --pine-wash: #173c38;
+  --violet-wash: #312942;
+  --rose-ink: #efa8b4;
+  --paper-ink: #f9edda;
+  --winter-edge: #d9bc8b60;
+}
+html.christmas[data-theme="light"] {
+  --berry-wash: #f6dce0;
+  --pine-wash: #d5ebe0;
+  --violet-wash: #e9def0;
+  --rose-ink: #882d4c;
+  --paper-ink: #352f38;
+  --winter-edge: #915e5152;
+}
+html.christmas body, html.christmas .site-atmosphere {
+  background: radial-gradient(ellipse at 92% 3%, var(--berry-wash), transparent 44%),
+    linear-gradient(132deg, var(--pine-wash), var(--winter-night) 54%, var(--violet-wash));
+}
+html.christmas .landing-shell .signature-hero {
+  padding-block: clamp(42px, 6vw, 88px);
+  background: url('/winter-evergreen.svg') left -32px top -15px / clamp(120px, 18vw, 235px) auto no-repeat,
+    radial-gradient(ellipse at 4% 60%, var(--berry-wash), transparent 63%),
+    linear-gradient(108deg,var(--winter-night),var(--violet-wash) 64%,var(--pine-wash));
+  border-bottom: 1px solid var(--winter-edge);
+}
+html.christmas .landing-shell .signature-copy h1 { color: var(--paper-ink); }
+html.christmas .landing-shell .signature-copy h1 em { color: var(--winter-gold); font-family: Georgia, serif; font-style: italic; font-weight: 500; }
+html.christmas .landing-shell .signature-visual { align-self: center; }
+.winter-illustration {
+  position: relative;
+  width: 100%;
+  isolation: isolate;
+  border-radius: 46% 46% 9px 9px / 42% 42% 9px 9px;
+  border: 2px solid #e8c38c;
+  padding: 5px;
+  background: #70506a;
+  box-shadow: 0 0 0 1px #412d45, 0 16px 44px #12131b30;
+}
+.winter-illustration img { display: block; width: 100%; height: auto; border-radius: inherit; }
+html.christmas .landing-shell .portrait-modules {
+  margin: 7px 0 0; border: 1px solid var(--winter-edge); border-radius: 6px 6px 14px 14px;
+  background: var(--pine-wash);
+}
+html.christmas .brand-nav, html.christmas .landing-shell .brand-nav,
+html.christmas .picker-page .server-picker-topbar, html.christmas .pog-dashboard .dashboard-topbar,
+html.christmas .staff-console .staff-console-topbar {
+  background: linear-gradient(105deg,var(--winter-field),var(--pine-wash) 55%,var(--violet-wash));
+  border-bottom-color: var(--winter-edge);
+}
+html.christmas .pog-dashboard .guild-sidebar, html.christmas .staff-console .staff-console-sidebar {
+  background: linear-gradient(165deg,var(--pine-wash),var(--winter-field) 38%,var(--violet-wash));
+}
+html.christmas .landing-shell .feature-columns .feature-entrance article,
+html.christmas .sp .sp-card, html.christmas .landing-shell .plan-card {
+  border-color: var(--winter-line); border-top: 3px solid var(--winter-mint);
+  background: linear-gradient(139deg,var(--pine-wash),var(--winter-panel) 78%);
+}
+html.christmas .landing-shell .feature-columns .feature-entrance:nth-child(3n + 2) article,
+html.christmas .sp .sp-card:nth-child(3n + 2), html.christmas .landing-shell .plan-featured {
+  background: linear-gradient(145deg,var(--berry-wash),var(--winter-panel) 85%);
+  border-top-color: var(--rose-ink);
+}
+html.christmas .landing-shell .feature-columns .feature-entrance:nth-child(3n) article,
+html.christmas .sp .sp-card:nth-child(3n) {
+  background: linear-gradient(145deg,var(--violet-wash),var(--winter-panel) 85%);
+  border-top-color: var(--winter-gold);
+}
+html.christmas .landing-shell .landing-final-cta {
+  background: url('/winter-parcels.svg') right 3% bottom / clamp(75px, 13vw, 175px) auto no-repeat,
+    url('/winter-evergreen.svg') right top / clamp(110px, 18vw, 235px) auto no-repeat,
+    linear-gradient(112deg,var(--berry-wash),var(--violet-wash) 65%,var(--pine-wash));
+}
+html.christmas :is(.dashboard-section-heading,.staff-console-heading,.application-hero,.picker-intro) {
+  background: url('/winter-parcels.svg') right 14px bottom 5px / 118px auto no-repeat,
+    linear-gradient(116deg,var(--pine-wash),var(--violet-wash) 60%,var(--berry-wash));
+  border: 1px solid var(--winter-edge);
+  border-radius: 17px;
+  padding: clamp(18px, 3vw, 34px);
+  padding-right: 148px;
+}
+html.christmas :is(.login-brand,.winter-gathering,.winter-support,.winter-release) {
+  background: url('/winter-evergreen.svg') right top / clamp(95px, 20vw, 245px) auto no-repeat,
+    url('/winter-parcels.svg') left 2% bottom / clamp(64px, 12vw, 145px) auto no-repeat,
+    linear-gradient(120deg,var(--pine-wash),var(--violet-wash) 57%,var(--berry-wash));
+}
+html.christmas :is(.winter-support,.winter-release) { border: 1px solid var(--winter-edge); border-radius: 22px; padding: clamp(28px, 5vw, 62px); }
+html.christmas .winter-gathering { padding-block: clamp(75px, 9vw, 125px); }
+html.christmas .winter-verification, html.christmas .winter-document {
+  border-top: 3px solid var(--rose-ink);
+  background: url('/winter-evergreen.svg') right top / clamp(75px, 15vw, 155px) auto no-repeat,
+    linear-gradient(150deg,var(--pine-wash),var(--winter-panel) 35%);
+  border-radius: 16px; padding: clamp(22px, 4vw, 44px);
+}
+html.christmas .winter-document h1 { padding-right: clamp(20px, 8vw, 85px); }
+.winter-flake-defs { position: absolute; }
+.winter-flake {
+  position: absolute; top: -32px; aspect-ratio: 1; opacity: 0; color: #e5f8ff;
+  animation: crystal-fall 20s linear infinite;
+}
+.winter-flake svg {
+  width: 100%; display: block; overflow: visible;
+  animation: crystal-sway var(--sway-time) ease-in-out var(--phase) infinite alternate;
+}
+@keyframes crystal-fall {
+  0% { transform: translateY(0); opacity: 0; }
+  6% { opacity: .78; }
+  48% { opacity: .68; }
+  58%, 100% { transform: translateY(calc(100vh + 56px)); opacity: 0; }
+}
+@keyframes crystal-sway {
+  from { transform: translateX(calc(-1 * var(--sway))) rotate(-28deg); }
+  to { transform: translateX(var(--sway)) rotate(48deg); }
+}
+html.christmas[data-theme="light"] .winter-flake { color: #7598aa; }
+@media (max-width: 640px) {
+  html.christmas :is(.dashboard-section-heading,.staff-console-heading,.application-hero,.picker-intro) {
+    padding: 18px 16px 46px;
+    background-size: 69px auto, cover;
+    background-position: right 8px bottom 2px, center;
+  }
+  html.christmas .winter-support { padding-bottom: 48px; }
+  .winter-lights { height: 14px; background-size: 165px 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .winter-flake, .winter-flake svg { animation: none; }
+  .winter-flake { display: none; }
 }

@@ -36,7 +36,7 @@ export default async function Version10Page() {
     <Navbar lang={lang} botAvatar={bot?.avatar ?? null} botName={bot?.username ?? null} user={session?.user ? { name: session.user.name, image: session.user.image } : null} />
     <main className={`container-page ${styles.page}`}>
       <Link href="/" className={styles.back}><span aria-hidden="true">←</span>{cs ? 'Zpět na hlavní stránku' : 'Back to the homepage'}</Link>
-      <header className={styles.hero}>
+      <header className={`winter-release ${styles.hero}`}>
         <div><span className={styles.version}>Pogxyz Version 1.0</span><h1>{cs ? 'Tvůj server.' : 'Your server.'}<br /><em>{cs ? 'Další kapitola.' : 'The next chapter.'}</em></h1><p className={styles.intro}>{cs ? 'Pogxyz 1.0 spojuje každodenní správu serveru s věcmi, kvůli kterým se lidé rádi vracejí. Tady najdeš přehled funkcí, které máš od teď po ruce.' : 'Pogxyz 1.0 brings everyday server management together with the things that make people want to return. Here is a look at the tools you have at hand.'}</p></div>
         <div className={styles.heroCat} aria-hidden="true"><PogCatPeek /></div>
       </header>

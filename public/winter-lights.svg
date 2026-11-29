@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="224" height="18" viewBox="0 0 224 18" fill="none">
-  <path d="M0 2Q56 15 112 4T224 2" stroke="#698273" stroke-width="1.1"/>
-  <g stroke="#716344"><path d="m25 6-1 3m56-1 1 3m54-10 1 3m57-4 1 3"/></g>
-  <g><ellipse cx="24" cy="11" rx="2.4" ry="3.7" fill="#ffd68a"/><ellipse cx="81" cy="13" rx="2.3" ry="3.6" fill="#f59d9d"/><ellipse cx="136" cy="6" rx="2.2" ry="3.5" fill="#b0dabe"/><ellipse cx="194" cy="4" rx="2.2" ry="3.4" fill="#ffdea1"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 21" fill="none">
+  <path d="M0 2Q60 20 120 7T240 2" stroke="#756d55" stroke-width="1.5"/>
+  <defs><g id="bulb"><path d="M-1.6-4h3.2v4h-3.2z" fill="#807c64"/><path d="M0-1C5-1 4 6 0 8c-4-2-5-9 0-9Z" fill="currentColor"/><path d="M-1 1v2" stroke="#fff5db" stroke-linecap="round"/></g></defs>
+  <use href="#bulb" transform="translate(23 8) rotate(16)" color="#ffc56b"/><use href="#bulb" transform="translate(67 13) rotate(-8)" color="#ff8a98"/><use href="#bulb" transform="translate(109 10) rotate(-14)" color="#88dbbb"/><use href="#bulb" transform="translate(153 3)" color="#eab1fa"/><use href="#bulb" transform="translate(204 1) rotate(9)" color="#ffe49c"/>
 </svg>

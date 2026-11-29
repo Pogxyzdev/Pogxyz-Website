@@ -22,7 +22,7 @@ export async function LegalPage({
         <div className="absolute -top-24 left-1/4 h-72 w-72 rounded-full bg-brand-600/10 blur-3xl" />
         <div className="absolute right-1/5 top-1/2 h-72 w-72 rounded-full bg-fuchsia-600/10 blur-3xl" />
       </div>
-      <div className="mx-auto w-full max-w-3xl">
+      <div className="winter-document mx-auto w-full max-w-3xl">
         <Link href="/" className="text-sm text-slate-400 transition-colors hover:text-white">{en?'← Back to home':'← Zpět na úvod'}</Link>
         <h1 className="mt-6 text-3xl font-bold tracking-tight text-white sm:text-4xl">{title}</h1>
         <p className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-400">

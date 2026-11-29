@@ -57,7 +57,7 @@ export default async function SupportPage() {
         <div className="container-page">
           <Link href="/" className="text-sm text-slate-400 transition-colors hover:text-white">{t.back}</Link>
 
-          <Reveal className="mx-auto mt-12 max-w-2xl text-center">
+          <Reveal className="winter-support mx-auto mt-12 max-w-2xl text-center">
             <div className="mx-auto grid h-16 w-16 place-items-center rounded-3xl bg-brand-500/15 text-4xl ring-1 ring-brand-400/25">🛟</div>
             <h1 className="mt-6 text-4xl font-bold tracking-tight text-white sm:text-5xl">
               {t.h1a} <span className="gradient-text">{t.h1b}</span>

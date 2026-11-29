@@ -138,6 +138,11 @@ export function PogCat({ className }: { className?: string }) {
         strokeWidth="2.5"
       />
 
+      <g strokeLinejoin="round" strokeLinecap="round">
+        <path d="M140 204q39 15 81-1l4 13q-44 20-88 1Z" fill="#ae4158" stroke="#80364c" strokeWidth="2"/>
+        <path d="m151 217 19 4-16 35-18-6Z" fill="#c34e62" stroke="#80364c" strokeWidth="2"/>
+        <path d="m140 242 17 6m-19-2 18 6m-13-40 6 4 6-2 6 4 6-2 6 3 6-3 6 2 6-3 6 1 6-4" fill="none" stroke="#f0cc95" strokeWidth="2"/>
+      </g>
       <ChristmasHat cx={180} cy={73} w={84} />
 
       {/* Oči — mrkají; zorničky sledují kurzor */}

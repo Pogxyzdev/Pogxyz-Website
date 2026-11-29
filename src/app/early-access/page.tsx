@@ -80,7 +80,7 @@ export default async function EarlyAccessPage() {
       <Navbar botAvatar={bot?.avatar ?? null} botName={bot?.username ?? null} lang={lang} />
       <main className="relative overflow-hidden">
         {/* Úvodní hero */}
-        <section className="relative pt-32 sm:pt-40">
+        <section className="winter-gathering relative pt-32 sm:pt-40">
           <div className="pointer-events-none absolute inset-0 bg-grid" aria-hidden />
           <div className="pointer-events-none absolute left-1/2 top-16 -z-10 h-96 w-96 -translate-x-1/2 rounded-full bg-accent-400/[0.12] blur-[120px] blob-anim" aria-hidden />
           <div className="pointer-events-none absolute right-[12%] top-56 -z-10 h-72 w-72 rounded-full bg-brand-600/25 blur-[110px] blob-anim-slow" aria-hidden />

@@ -1,6 +1,5 @@
 import { Entrance } from './Entrance';
 import Image from 'next/image';
-import { CatWatermark } from './CatWatermark';
 import { site } from '@/lib/site';
 import type { Locale } from '@/lib/i18n';
 import { IconShield, IconTicket, IconSliders } from './icons';
@@ -12,7 +11,6 @@ function DiscordMark() {
 export function Hero({ lang }: { lang: Locale }) {
   const cs = lang === 'cs';
   return <section className="signature-hero" aria-labelledby="landing-hero-title">
-    <CatWatermark />
     <div className="container-page signature-grid">
       <Entrance className="signature-copy">
         <p className="section-kicker"><span />POGXYZ <span className="kicker-divider">/</span> {cs ? 'BOT PRO TVŮJ DISCORD' : 'YOUR DISCORD BOT'}</p>
@@ -31,10 +29,10 @@ export function Hero({ lang }: { lang: Locale }) {
         </div>
       </Entrance>
       <Entrance className="signature-visual" delay={0.12}>
-        <div className="winter-postcard">
-          <Image src="/pogxyz-christmas.webp" width={1536} height={1024} priority
+        <div className="winter-illustration">
+          <Image src="/winter-cat.svg" width={640} height={440} priority unoptimized
             sizes="(max-width: 900px) 94vw, (max-width: 1280px) 49vw, 635px"
-            alt={cs ? 'Kočka Pogxyz s fialovou korunou balí vánoční dárek nad zasněženou Prahou.' : 'The crowned Pogxyz cat wraps a Christmas gift overlooking snowy Prague.'} />
+            alt={cs ? 'Kreslená kočka Pogxyz s korunkou a pletenou šálou u dárků v zasněžené vesničce.' : 'Illustrated Pogxyz cat in a crown and knitted scarf beside presents in a snowy village.'} />
         </div>
         <div className="portrait-modules" aria-label={cs ? 'Hlavní funkce' : 'Main features'}>
           <span><IconShield width={20} height={20} />{cs ? 'Moderace' : 'Moderation'}</span>
