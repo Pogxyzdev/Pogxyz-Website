@@ -1,5 +1,5 @@
 import { Entrance } from './Entrance';
-import { BotAvatar } from './BotAvatar';
+import Image from 'next/image';
 import { CatWatermark } from './CatWatermark';
 import { site } from '@/lib/site';
 import type { Locale } from '@/lib/i18n';
@@ -9,7 +9,7 @@ function DiscordMark() {
   return <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.7 5a18 18 0 0 0-4.4-1.4l-.5 1a16 16 0 0 0-5.6 0l-.5-1A18 18 0 0 0 4.3 5C1.5 9.2.8 13.3 1.2 17.3a18 18 0 0 0 5.4 2.8l1.1-1.8-1.7-.8.4-.3a15 15 0 0 0 11.2 0l.4.3-1.7.8 1.1 1.8a18 18 0 0 0 5.4-2.8C23.3 12.6 22 8.5 19.7 5ZM8.5 14.9c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm7 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>;
 }
 
-export function Hero({ botAvatar, lang }: { botAvatar?: string | null; commandCount?: number; lang: Locale }) {
+export function Hero({ lang }: { lang: Locale }) {
   const cs = lang === 'cs';
   return <section className="signature-hero" aria-labelledby="landing-hero-title">
     <CatWatermark />
@@ -31,7 +31,11 @@ export function Hero({ botAvatar, lang }: { botAvatar?: string | null; commandCo
         </div>
       </Entrance>
       <Entrance className="signature-visual" delay={0.12}>
-        <div className="portrait-frame"><BotAvatar src={botAvatar} size={640} priority className="signature-avatar" /></div>
+        <div className="winter-postcard">
+          <Image src="/pogxyz-christmas.webp" width={1536} height={1024} priority
+            sizes="(max-width: 900px) 94vw, (max-width: 1280px) 49vw, 635px"
+            alt={cs ? 'Kočka Pogxyz s fialovou korunou balí vánoční dárek nad zasněženou Prahou.' : 'The crowned Pogxyz cat wraps a Christmas gift overlooking snowy Prague.'} />
+        </div>
         <div className="portrait-modules" aria-label={cs ? 'Hlavní funkce' : 'Main features'}>
           <span><IconShield width={20} height={20} />{cs ? 'Moderace' : 'Moderation'}</span>
           <span><IconTicket width={20} height={20} />{cs ? 'Tickety' : 'Tickets'}</span>

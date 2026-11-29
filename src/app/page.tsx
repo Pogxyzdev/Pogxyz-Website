@@ -28,7 +28,7 @@ export default async function HomePage() {
       <Navbar user={session?.user?{name:session.user.name,image:session.user.image}:null} botAvatar={bot?.avatar ?? null} botName={bot?.username ?? null} lang={lang} />
       <main className="pog-landing">
         <div className="maintenance-placement-host container-page"><MaintenanceBanner /></div>
-        <Hero botAvatar={bot?.avatar ?? null} commandCount={commands.length} lang={lang} />
+        <Hero lang={lang} />
 
         <Features lang={lang} />
         <TicketShowcase lang={lang} />

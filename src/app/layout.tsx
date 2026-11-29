@@ -6,6 +6,7 @@ import type { Metadata, Viewport } from 'next';
 import { Inter, Bricolage_Grotesque, Unbounded, JetBrains_Mono } from 'next/font/google';
 import { getBotInfo } from '@/lib/discord';
 import { TurnstileGate } from '@/components/TurnstileGate';
+import { ChristmasAtmosphere } from '@/components/ChristmasAtmosphere';
 import { SkyBackdrop } from '@/components/SkyBackdrop';
 import { Toaster } from '@/components/Toaster';
 import './globals.css';
@@ -78,7 +79,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body><LocaleProvider lang={lang}><MotionProvider>
         <SkyBackdrop />
         {children}
-        <div className="christmas-trim" aria-hidden="true" />
+        <ChristmasAtmosphere />
         <TurnstileGate /><SystemGuard />
         <Toaster />
       </MotionProvider></LocaleProvider></body>

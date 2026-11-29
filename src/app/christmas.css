@@ -1,13 +1,14 @@
 html.christmas {
-  --winter-night: #0d1d1b;
-  --winter-panel: #172e29;
-  --winter-field: #10231f;
+  --winter-night: #12151d;
+  --winter-panel: #1e282a;
+  --winter-field: #172021;
   --winter-mint: #a9dfc2;
+  --winter-mint-ink: #14291f;
   --winter-gold: #e5c58a;
   --winter-line: #789d873e;
   --winter-hero: #203d33;
-  --winter-action: #a9dfc2;
-  --winter-action-ink: #122e25;
+  --winter-action: #9e3047;
+  --winter-action-ink: #fff9f1;
   --loader-accent: var(--winter-mint);
 }
 html.christmas[data-theme="light"] {
@@ -15,24 +16,15 @@ html.christmas[data-theme="light"] {
   --winter-panel: #fffef8;
   --winter-field: #eef4ec;
   --winter-mint: #246149;
+  --winter-mint-ink: #fffdf4;
   --winter-gold: #785118;
   --winter-line: #305c4936;
   --winter-hero: #deede2;
-  --winter-action: #245b46;
+  --winter-action: #942d45;
   --winter-action-ink: #fffdf4;
 }
 html.christmas body, html.christmas .site-atmosphere {
   background: radial-gradient(ellipse at top right, var(--winter-hero), transparent 56%), var(--winter-night);
-}
-/* A narrow string of golden lights gives even full-screen tools a seasonal edge. */
-.christmas-trim {
-  position: fixed;
-  inset: 0 0 auto;
-  height: 5px;
-  z-index: 99;
-  pointer-events: none;
-  background: radial-gradient(ellipse 9px 5px at 24px 0, #ffdf9c 12%, #dcad6150 51%, transparent 85%) 0 0 / 76px 5px repeat-x,
-    linear-gradient(90deg, #698d73, #d9b97e, #648b71) top / 100% 1px no-repeat;
 }
 html.christmas .landing-shell {
   --landing-line: var(--winter-line);
@@ -41,15 +33,6 @@ html.christmas .landing-shell {
 }
 html.christmas .landing-shell .brand-nav, html.christmas .landing-shell .compact-footer,
 html.christmas .pog-dashboard .guild-sidebar { background: var(--winter-field); border-color: var(--winter-line); }
-html.christmas .landing-shell .signature-hero {
-  background: radial-gradient(ellipse at 80% 25%, var(--winter-hero), transparent 58%), var(--winter-night);
-}
-html.christmas .landing-shell .portrait-frame { border-color: var(--winter-line); background: var(--winter-hero); }
-html.christmas .landing-shell .portrait-frame::after {
-  background: url('/winter-evergreen.svg') top right / min(58%, 265px) auto no-repeat;
-  box-shadow: inset 0 0 0 6px #a8c9af17;
-}
-html.christmas .landing-shell .signature-copy h1 em,
 html.christmas .landing-shell .pog-landing .section-kicker,
 html.christmas .landing-shell .brand-nav-links .nav-link-icon { color: var(--winter-mint); }
 html.christmas .landing-shell .signature-meta span::before,
@@ -68,25 +51,20 @@ html.christmas .landing-shell main.pog-landing section.landing-how {
 html.christmas .login-screen { --login-accent: var(--winter-mint); --login-bg: var(--winter-field); --login-panel: var(--winter-panel); }
 html.christmas .picker-page::before { background: linear-gradient(var(--winter-hero), var(--winter-night)); }
 html.christmas .sp {
-  --sp-accent: var(--winter-action); --sp-surface: var(--winter-panel); --sp-raised: var(--winter-hero);
+  --sp-accent: var(--winter-mint); --sp-surface: var(--winter-panel); --sp-raised: var(--winter-hero);
   --sp-field: var(--winter-field); --sp-line: var(--winter-line);
 }
-html.christmas .sp-action.is-primary { color: var(--winter-action-ink); }
+html.christmas .sp-action.is-primary,
+html.christmas .sp-filters button[aria-pressed="true"] span { color: var(--winter-mint-ink); }
 html.christmas .pog-dashboard[data-surface] {
   --guild-accent: var(--winter-mint); --guild-line: var(--winter-line);
   --guild-surface: var(--winter-panel); --guild-surface-raised: var(--winter-hero);
-  --ctl-accent: var(--winter-action); --ctl-accent-text: var(--winter-action-ink);
-  --ctl-accent-hover: color-mix(in srgb, var(--winter-action) 90%, var(--winter-action-ink));
+  --ctl-accent: var(--winter-mint); --ctl-accent-text: var(--winter-mint-ink);
+  --ctl-accent-hover: color-mix(in srgb, var(--winter-mint) 90%, var(--winter-mint-ink));
   --ctl-accent-line: var(--winter-line); --ctl-accent-soft: color-mix(in srgb, var(--winter-mint) 12%, transparent);
   --ctl-accent-ring: color-mix(in srgb, var(--winter-mint) 36%, transparent);
   --ctl-surface: var(--winter-panel); --ctl-surface-raised: var(--winter-hero);
   --ctl-field: var(--winter-field); --ctl-field-hover: var(--winter-hero);
-}
-@media (max-width: 600px) {
-  html.christmas .landing-shell .portrait-frame::after { background-size: min(48%, 175px) auto; }
-}
-@media (forced-colors: active), print {
-  .christmas-trim { display: none; }
 }
 html.christmas .brand-nav,
 html.christmas .picker-page .server-picker-topbar {
@@ -104,3 +82,93 @@ html.christmas .btn-primary:hover:not(:disabled) {
 html.christmas .picker-intro .picker-eyebrow,
 html.christmas .staff-welcome .section-kicker { color: var(--winter-mint); }
 html.christmas .login-avatar-badge { color: var(--winter-action-ink); background: var(--winter-action); }
+/* The artwork and type share the first fold like an open Christmas card. */
+html.christmas .landing-shell .signature-hero {
+  position: relative;
+  background: radial-gradient(ellipse at 86% 30%, #60213845, transparent 49%),
+    linear-gradient(115deg, var(--winter-field), var(--winter-night) 73%);
+}
+html.christmas .landing-shell .signature-grid {
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  gap: clamp(28px, 4.5vw, 70px);
+}
+html.christmas .landing-shell .signature-visual { max-width: none; }
+html.christmas .landing-shell .signature-visual::before { content: none; }
+html.christmas .landing-shell .signature-copy h1 em { color: var(--winter-gold); }
+.winter-postcard {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px 20px 3px 3px;
+  background: #201728;
+  border: 1px solid #b9a27883;
+}
+.winter-postcard img { display: block; width: 100%; height: auto; }
+.winter-postcard::after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 6px;
+  border: 1px solid #fbeac538;
+  border-radius: 15px 15px 2px 2px;
+}
+html.christmas .landing-shell .portrait-modules {
+  margin-top: 0;
+  min-height: 50px;
+  background: var(--winter-field);
+  border-color: var(--winter-line);
+  border-top: 0;
+  border-radius: 0 0 16px 16px;
+}
+html.christmas .landing-shell .portrait-modules svg { color: var(--winter-gold); }
+html.christmas .landing-shell .landing-final-cta {
+  background: url('/winter-evergreen.svg') right top / clamp(100px, 17vw, 205px) auto no-repeat,
+    linear-gradient(115deg, var(--winter-field) 18%, var(--winter-hero));
+}
+.winter-atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow: hidden;
+  pointer-events: none;
+}
+.winter-lights {
+  height: 18px;
+  background: url('/winter-lights.svg') center top / 224px 18px repeat-x;
+  filter: drop-shadow(0 0 3px #f2bb7199);
+  animation: winter-lamplight 5s ease-in-out infinite alternate;
+}
+.winter-flake {
+  position: absolute;
+  top: -2rem;
+  color: #f2f7ff;
+  line-height: 1;
+  opacity: 0;
+  text-shadow: 0 1px 2px #35556566;
+  animation: winter-snowfall 20s linear infinite;
+}
+@keyframes winter-snowfall {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+  5% { opacity: .78; }
+  22% { transform: translate3d(var(--drift), 44vh, 0) rotate(46deg); }
+  41% { opacity: .6; }
+  49%, 100% { transform: translate3d(0, calc(100vh + 4rem), 0) rotate(105deg); opacity: 0; }
+}
+@keyframes winter-lamplight {
+  from { opacity: .76; }
+  to { opacity: 1; }
+}
+@media (max-width: 900px) {
+  html.christmas .landing-shell .signature-grid { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  html.christmas .landing-shell .signature-visual { justify-self: stretch; }
+}
+@media (max-width: 600px) {
+  .winter-flake:nth-child(even) { display: none; }
+  .winter-lights { height: 12px; background-size: 169px 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .winter-lights { animation: none; }
+  .winter-flake { display: none; animation: none; }
+}
+@media print, (forced-colors: active) {
+  .winter-atmosphere { display: none; }
+}
